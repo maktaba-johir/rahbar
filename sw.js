@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rahbar-cache-v7'; // প্রতিবার নতুন বড় পরিবর্তন করলে ভার্সন বদলাবেন (যেমন v8, v9)
+const CACHE_NAME = 'rahbar-cache-v8'; // প্রতিবার নতুন বড় পরিবর্তন করলে ভার্সন বদলাবেন (যেমন v8, v9)
 const assets = [
   './',
   './index.html',
