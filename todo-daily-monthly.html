@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>টার্গেট ও প্রোগ্রেস টু-ডো লিস্ট</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #dde2e8;
+      --shadow-light: #ffffff;
+      --shadow-dark: #a3b1c6;
+      --text-color: #31344b;
+      --muted: #5a6577;
+      --accent-green: #2e7d32;
+      --accent-red: #c62828;
+      --accent-blue: #1565c0;
+      --accent-blue-dark: #0d47a1;
+      --accent-amber: #b26a00;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text-color);
+      font-family: 'Hind Siliguri', sans-serif;
+      padding: 20px 12px 50px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 18px;
+      border-radius: 30px;
+      background: var(--bg);
+      box-shadow: 16px 16px 32px var(--shadow-dark),
+                  -16px -16px 32px var(--shadow-light);
+    }
+
+    .header {
+      text-align: center;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid rgba(163, 177, 198, 0.55);
+    }
+
+    .header h1 {
+      margin: 0 0 4px;
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .filter-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .filter-bar button:first-child {
+        grid-column: span 2;
+      }
+    }
+
+    .neu-btn {
+      border: none;
+      outline: none;
+      border-radius: 15px;
+      background: var(--bg);
+      color: var(--text-color);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 12px;
+      cursor: pointer;
+      box-shadow: 5px 5px 10px var(--shadow-dark),
+                  -5px -5px 10px var(--shadow-light);
+      transition: all 0.2s ease;
+    }
+
+    .neu-btn:hover {
+      color: var(--accent-green);
+      transform: translateY(-1px);
+    }
+
+    .neu-btn.active {
+      box-shadow: inset 4px 4px 8px var(--shadow-dark),
+                  inset -4px -4px 8px var(--shadow-light);
+      color: var(--accent-green);
+    }
+
+    .form-card {
+      padding: 16px;
+      border-radius: 22px;
+      margin-bottom: 16px;
+      background: var(--bg);
+      box-shadow: inset 4px 4px 8px var(--shadow-dark),
+                  inset -4px -4px 8px var(--shadow-light);
+    }
+
+    .form-row-main {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .task-input, .select-input, .date-input, .days-input {
+      border: none;
+      outline: none;
+      border-radius: 14px;
+      padding: 10px 13px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-color);
+      background: var(--bg);
+      box-shadow: 4px 4px 8px var(--shadow-dark),
+                  -4px -4px 8px var(--shadow-light);
+    }
+
+    .task-input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .target-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 680px) {
+      .target-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding-left: 2px;
+    }
+
+    .add-btn {
+      color: var(--accent-green);
+      padding: 11px 18px;
+      white-space: nowrap;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border-radius: 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      box-shadow: inset 4px 4px 8px var(--shadow-dark),
+                  inset -4px -4px 8px var(--shadow-light);
+    }
+
+    .clear-done-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent-red);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .task-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: var(--bg);
+      box-shadow: 6px 6px 12px var(--shadow-dark),
+                  -6px -6px 12px var(--shadow-light);
+      transition: all 0.2s ease;
+    }
+
+    .task-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .task-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+      user-select: none;
+      min-width: 0;
+    }
+
+    .check-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      color: var(--muted);
+      box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                  inset -3px -3px 6px var(--shadow-light);
+    }
+
+    .task-item.completed .check-circle {
+      color: var(--accent-green);
+      box-shadow: 3px 3px 6px var(--shadow-dark),
+                  -3px -3px 6px var(--shadow-light);
+    }
+
+    .task-text {
+      font-size: 1rem;
+      font-weight: 700;
+      word-break: break-word;
+      transition: all 0.2s ease;
+    }
+
+    .task-item.completed .task-text {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--accent-red);
+      color: var(--muted);
+      opacity: 0.8;
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .tag-pill {
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-weight: 700;
+      background: var(--bg);
+      box-shadow: inset 2px 2px 4px var(--shadow-dark),
+                  inset -2px -2px 4px var(--shadow-light);
+    }
+
+    .tag-freq { color: var(--accent-blue); }
+    .tag-due-warn { color: var(--accent-amber); }
+    .tag-due-over { color: var(--accent-red); }
+    .tag-due-ok { color: var(--accent-green); }
+
+    .edit-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .edit-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-color);
+      background: var(--bg);
+      box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                  inset -3px -3px 6px var(--shadow-light);
+    }
+
+    .edit-dates-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      border: none;
+      outline: none;
+      border-radius: 11px;
+      padding: 6px 10px;
+      background: var(--bg);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 6px var(--shadow-dark),
+                  -3px -3px 6px var(--shadow-light);
+    }
+
+    .edit-btn { color: var(--accent-blue); }
+    .save-edit-btn { color: var(--accent-green); }
+    .del-btn { color: var(--accent-red); }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .arrow-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .arrow-btn {
+      width: 32px;
+      height: 30px;
+      border: none;
+      outline: none;
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text-color);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 3px 3px 6px var(--shadow-dark),
+                  -3px -3px 6px var(--shadow-light);
+    }
+
+    .percent-badge {
+      min-width: 50px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent-blue);
+    }
+
+    .mini-bar-wrap {
+      flex: 1;
+      min-width: 110px;
+      height: 8px;
+      border-radius: 99px;
+      overflow: hidden;
+      background: rgba(163, 177, 198, 0.35);
+      box-shadow: inset 2px 2px 4px var(--shadow-dark);
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--accent-blue);
+      transition: width 0.2s ease;
+    }
+
+    .blue-percent-btn-wrap {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .blue-percent-btn {
+      width: 100%;
+      border: none;
+      outline: none;
+      border-radius: 18px;
+      padding: 13px 18px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-dark));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 5px 5px 12px rgba(21, 101, 192, 0.35),
+                  -4px -4px 10px var(--shadow-light);
+    }
+
+    .period-section {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 2px solid rgba(163, 177, 198, 0.55);
+    }
+
+    .period-title {
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .period-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .period-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .task-top-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .action-group {
+        justify-content: flex-end;
+      }
+    }
+
+    .period-btn {
+      border: none;
+      outline: none;
+      border-radius: 14px;
+      padding: 10px 8px;
+      background: var(--bg);
+      color: var(--text-color);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 4px 4px 8px var(--shadow-dark),
+                  -4px -4px 8px var(--shadow-light);
+    }
+
+    .period-btn:hover {
+      color: var(--accent-red);
+    }
+
+    .backup-bar {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px;
+      border-radius: 20px;
+      color: var(--muted);
+      font-weight: 600;
+      box-shadow: inset 4px 4px 8px var(--shadow-dark),
+                  inset -4px -4px 8px var(--shadow-light);
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 2px solid rgba(163, 177, 198, 0.55);
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>✅ টার্গেট ও প্রোগ্রেস টু-ডো লিস্ট</h1>
+      <p>সময়কাল, তারিখ বা টার্গেট দিন নির্ধারণ করুন; তীর টিপে পার্সেন্ট বাড়ান-কমান; অটো-সেভ হবে</p>
+    </div>
+
+    <!-- সময়কাল অনুযায়ী ফিল্টার ট্যাব -->
+    <div class="filter-bar">
+      <button type="button" class="neu-btn active" id="filter-all" onclick="setFilter('all')">সব কাজ</button>
+      <button type="button" class="neu-btn" id="filter-দৈনিক" onclick="setFilter('দৈনিক')">দৈনিক</button>
+      <button type="button" class="neu-btn" id="filter-সাপ্তাহিক" onclick="setFilter('সাপ্তাহিক')">সাপ্তাহিক</button>
+      <button type="button" class="neu-btn" id="filter-মাসিক" onclick="setFilter('মাসিক')">মাসিক</button>
+      <button type="button" class="neu-btn" id="filter-বার্ষিক" onclick="setFilter('বার্ষিক')">বার্ষিক</button>
+    </div>
+
+    <!-- কাজ, সময়কাল ও টার্গেট তারিখ/দিন যুক্ত করার ফর্ম -->
+    <form class="form-card" onsubmit="addTask(event)">
+      <div class="form-row-main">
+        <input
+          type="text"
+          id="task-input"
+          class="task-input"
+          placeholder="কাজের বিবরণ লিখুন (যেমন: কিতাবের অধ্যায় শেষ করা)..."
+          required
+        >
+        <select id="freq-select" class="select-input" title="কাজের সময়কাল">
+          <option value="দৈনিক">দৈনিক</option>
+          <option value="সাপ্তাহিক">সাপ্তাহিক</option>
+          <option value="মাসিক">মাসিক</option>
+          <option value="বার্ষিক">বার্ষিক</option>
+        </select>
+        <button type="submit" class="neu-btn add-btn">+ যুক্ত করুন</button>
+      </div>
+
+      <div class="target-grid">
+        <div class="field-group">
+          <label class="field-label" for="start-date">শুরুর তারিখ</label>
+          <input type="date" id="start-date" class="date-input" onchange="syncEndFromDays()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="end-date">শেষ করার টার্গেট তারিখ</label>
+          <input type="date" id="end-date" class="date-input" onchange="syncDaysFromEnd()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="target-days">কত দিনের টার্গেট</label>
+          <input type="number" id="target-days" class="days-input" min="1" placeholder="যেমন: 10" oninput="syncEndFromDays()">
+        </div>
+        <div class="field-group">
+          <label class="field-label">সহায়ক টিপস</label>
+          <button type="button" class="neu-btn" style="padding:9px 10px; font-size:0.8rem;" onclick="clearDateFields()">তারিখ ফাঁকা করুন</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="stats-bar">
+      <span id="task-stats">মোট: ০ | ১০০% সম্পন্ন: ০</span>
+      <button type="button" class="clear-done-btn" onclick="clearCompleted()">১০০% সম্পন্ন কাজ মুছুন</button>
+    </div>
+
+    <div class="task-list" id="task-list"></div>
+
+    <!-- নিচে নীল বাটনে মোট পার্সেন্ট -->
+    <div class="blue-percent-btn-wrap">
+      <button type="button" class="blue-percent-btn" id="blue-percent-btn" onclick="showProgressSummary()">
+        মোট অগ্রগতি: 0%
+      </button>
+    </div>
+
+    <!-- নিচের বাটন: দৈনিক, সাপ্তাহিক, মাসিক, বার্ষিক রিসেট/মুছা -->
+    <div class="period-section">
+      <div class="period-title">সময়কাল অনুযায়ী কাজ রিসেট করুন (০% হবে) বা তালিকা মুছুন</div>
+      <div class="period-grid">
+        <button type="button" class="period-btn" onclick="handlePeriodAction('দৈনিক')">দৈনিক রিসেট/মুছুন</button>
+        <button type="button" class="period-btn" onclick="handlePeriodAction('সাপ্তাহিক')">সাপ্তাহিক রিসেট/মুছুন</button>
+        <button type="button" class="period-btn" onclick="handlePeriodAction('মাসিক')">মাসিক রিসেট/মুছুন</button>
+        <button type="button" class="period-btn" onclick="handlePeriodAction('বার্ষিক')">বার্ষিক রিসেট/মুছুন</button>
+      </div>
+    </div>
+
+    <!-- ব্যাকআপ ও রিস্টোর -->
+    <div class="backup-bar">
+      <button type="button" class="neu-btn" style="font-size:0.84rem; padding:8px 14px;" onclick="exportBackup()">ব্যাকআপ সেভ করুন (JSON)</button>
+      <label class="neu-btn" style="font-size:0.84rem; padding:8px 14px; display:inline-block;">
+        ব্যাকআপ লোড করুন
+        <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackup(event)">
+      </label>
+    </div>
+
+    <div class="footer">
+      সফটওয়্যার ডেভেলপার: <strong>মুহা. জহিরুল ইসলাম</strong> — মুহাদ্দিস, জামি‘আতুল অলিজা ইসলামিয়া মাদরাসা, গাজীপুর, ঢাকা
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'rahbar_target_todo_v3';
+    const STEP_PERCENT = 10;
+    let currentFilter = 'all';
+    let editingId = null;
+    let tasks = loadTasks();
+
+    function todayISO() {
+      const d = new Date();
+      const offset = d.getTimezoneOffset() * 60000;
+      return new Date(d.getTime() - offset).toISOString().slice(0, 10);
+    }
+
+    function addDaysToDate(isoStr, days) {
+      if (!isoStr || !days || days < 1) return '';
+      const [y, m, d] = isoStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      dt.setUTCDate(dt.getUTCDate() + (Number(days) - 1));
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function diffDaysInclusive(startISO, endISO) {
+      if (!startISO || !endISO) return '';
+      const [sy, sm, sd] = startISO.split('-').map(Number);
+      const [ey, em, ed] = endISO.split('-').map(Number);
+      const sUtc = Date.UTC(sy, sm - 1, sd);
+      const eUtc = Date.UTC(ey, em - 1, ed);
+      const diff = Math.round((eUtc - sUtc) / 86400000) + 1;
+      return diff > 0 ? diff : '';
+    }
+
+    function syncEndFromDays() {
+      const startEl = document.getElementById('start-date');
+      const endEl = document.getElementById('end-date');
+      const daysEl = document.getElementById('target-days');
+      if (!startEl.value) startEl.value = todayISO();
+      const days = parseInt(daysEl.value, 10);
+      if (startEl.value && days > 0) {
+        endEl.value = addDaysToDate(startEl.value, days);
+      }
+    }
+
+    function syncDaysFromEnd() {
+      const startEl = document.getElementById('start-date');
+      const endEl = document.getElementById('end-date');
+      const daysEl = document.getElementById('target-days');
+      if (startEl.value && endEl.value) {
+        const d = diffDaysInclusive(startEl.value, endEl.value);
+        if (d) daysEl.value = d;
+      }
+    }
+
+    function clearDateFields() {
+      document.getElementById('start-date').value = '';
+      document.getElementById('end-date').value = '';
+      document.getElementById('target-days').value = '';
+    }
+
+    function loadTasks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+      const today = todayISO();
+      return [
+        {
+          id: 1,
+          text: 'দৈনিক কুরআন তিলাওয়াত ও দরস প্রস্তুতি',
+          frequency: 'দৈনিক',
+          startDate: today,
+          endDate: today,
+          targetDays: 1,
+          percent: 30,
+          completed: false
+        },
+        {
+          id: 2,
+          text: 'নির্ধারিত কিতাবের টার্গেট অধ্যায় সম্পন্ন করা',
+          frequency: 'মাসিক',
+          startDate: today,
+          endDate: addDaysToDate(today, 15),
+          targetDays: 15,
+          percent: 20,
+          completed: false
+        }
+      ];
+    }
+
+    function saveTasks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+
+    function setFilter(filterVal) {
+      currentFilter = filterVal;
+      editingId = null;
+      ['all', 'দৈনিক', 'সাপ্তাহিক', 'মাসিক', 'বার্ষিক'].forEach(key => {
+        const btn = document.getElementById(`filter-${key}`);
+        if (btn) btn.classList.toggle('active', key === filterVal);
+      });
+      renderTasks();
+    }
+
+    function addTask(event) {
+      event.preventDefault();
+      const textInput = document.getElementById('task-input');
+      const freqSelect = document.getElementById('freq-select');
+      const startInput = document.getElementById('start-date');
+      const endInput = document.getElementById('end-date');
+      const daysInput = document.getElementById('target-days');
+
+      const text = textInput.value.trim();
+      if (!text) return;
+
+      const frequency = freqSelect.value || 'দৈনিক';
+      let startDate = startInput.value || '';
+      let endDate = endInput.value || '';
+      let targetDays = parseInt(daysInput.value, 10) || '';
+
+      if (targetDays && !startDate) startDate = todayISO();
+      if (startDate && targetDays && !endDate) {
+        endDate = addDaysToDate(startDate, targetDays);
+      } else if (startDate && endDate && !targetDays) {
+        targetDays = diffDaysInclusive(startDate, endDate);
+      }
+
+      tasks.unshift({
+        id: Date.now(),
+        text,
+        frequency,
+        startDate,
+        endDate,
+        targetDays,
+        percent: 0,
+        completed: false
+      });
+
+      saveTasks();
+      textInput.value = '';
+      daysInput.value = '';
+      textInput.focus();
+      renderTasks();
+    }
+
+    function toggleComplete(id) {
+      if (editingId === id) return;
+      tasks = tasks.map(item => {
+        if (item.id !== id) return item;
+        const nextDone = !item.completed;
+        return {
+          ...item,
+          completed: nextDone,
+          percent: nextDone ? 100 : (item.percent === 100 ? 0 : item.percent)
+        };
+      });
+      saveTasks();
+      renderTasks();
+    }
+
+    function changePercent(id, delta) {
+      tasks = tasks.map(item => {
+        if (item.id !== id) return item;
+        const cur = Number(item.percent) || 0;
+        const next = Math.max(0, Math.min(100, cur + delta));
+        return {
+          ...item,
+          percent: next,
+          completed: next === 100
+        };
+      });
+      saveTasks();
+      renderTasks();
+    }
+
+    function startEdit(id) {
+      editingId = id;
+      renderTasks();
+    }
+
+    function saveEdit(id) {
+      const textEl = document.getElementById(`edit-text-${id}`);
+      const startEl = document.getElementById(`edit-start-${id}`);
+      const endEl = document.getElementById(`edit-end-${id}`);
+      const daysEl = document.getElementById(`edit-days-${id}`);
+      if (!textEl) return;
+
+      const newText = textEl.value.trim();
+      if (!newText) return;
+
+      let startDate = startEl ? startEl.value : '';
+      let endDate = endEl ? endEl.value : '';
+      let targetDays = daysEl && parseInt(daysEl.value, 10) > 0 ? parseInt(daysEl.value, 10) : '';
+
+      if (startDate && targetDays && !endDate) {
+        endDate = addDaysToDate(startDate, targetDays);
+      } else if (startDate && endDate && !targetDays) {
+        targetDays = diffDaysInclusive(startDate, endDate);
+      }
+
+      tasks = tasks.map(item =>
+        item.id === id ? { ...item, text: newText, startDate, endDate, targetDays } : item
+      );
+      editingId = null;
+      saveTasks();
+      renderTasks();
+    }
+
+    function cancelEdit() {
+      editingId = null;
+      renderTasks();
+    }
+
+    function deleteTask(id) {
+      if (editingId === id) editingId = null;
+      tasks = tasks.filter(item => item.id !== id);
+      saveTasks();
+      renderTasks();
+    }
+
+    function clearCompleted() {
+      tasks = tasks.filter(item => !item.completed && (Number(item.percent) || 0) < 100);
+      saveTasks();
+      renderTasks();
+    }
+
+    function handlePeriodAction(periodName) {
+      const matching = tasks.filter(t => t.frequency === periodName);
+      if (!matching.length) {
+        alert(`"${periodName}" ক্যাটাগরিতে কোনো কাজ নেই।`);
+        return;
+      }
+      const modeReset = confirm(
+        `"${periodName}" (${matching.length}টি কাজ):\n` +
+        `• OK চাপলে সবগুলোর পার্সেন্ট ০% এবং ক্রস চিহ্ন রিসেট হবে।\n` +
+        `• Cancel চাপলে ক্যাটাগরি অনুযায়ী মুছার বিকল্প আসবে।`
+      );
+      if (modeReset) {
+        tasks = tasks.map(t =>
+          t.frequency === periodName ? { ...t, percent: 0, completed: false } : t
+        );
+        saveTasks();
+        renderTasks();
+      } else {
+        const delConfirm = confirm(`"${periodName}" ক্যাটাগরির সব কাজ স্থায়ীভাবে মুছে ফেলতে চান?`);
+        if (delConfirm) {
+          tasks = tasks.filter(t => t.frequency !== periodName);
+          saveTasks();
+          renderTasks();
+        }
+      }
+    }
+
+    function getFilteredTasks() {
+      if (currentFilter === 'all') return tasks;
+      return tasks.filter(t => t.frequency === currentFilter);
+    }
+
+    function getAveragePercent(list) {
+      if (!list.length) return 0;
+      const sum = list.reduce((acc, item) => acc + (Number(item.percent) || 0), 0);
+      return Math.round(sum / list.length);
+    }
+
+    function showProgressSummary() {
+      const visible = getFilteredTasks();
+      const avg = getAveragePercent(visible);
+      const label = currentFilter === 'all' ? 'সব কাজের' : `"${currentFilter}" কাজের`;
+      alert(`${label} গড় অগ্রগতি: ${avg}% (মোট কাজ: ${visible.length}টি)`);
+    }
+
+    function getDeadlineInfo(item) {
+      if (!item.endDate) return null;
+      const today = todayISO();
+      const [ty, tm, td] = today.split('-').map(Number);
+      const [ey, em, ed] = item.endDate.split('-').map(Number);
+      const diffDays = Math.round((Date.UTC(ey, em - 1, ed) - Date.UTC(ty, tm - 1, td)) / 86400000);
+
+      if (item.completed || Number(item.percent) === 100) {
+        return { label: `টার্গেট শেষ: ${item.endDate}`, cls: 'tag-due-ok' };
+      }
+      if (diffDays < 0) {
+        return { label: `${Math.abs(diffDays)} দিন পার হয়েছে (${item.endDate})`, cls: 'tag-due-over' };
+      }
+      if (diffDays === 0) {
+        return { label: `আজই শেষ করার টার্গেট (${item.endDate})`, cls: 'tag-due-warn' };
+      }
+      return { label: `বাকি ${diffDays} দিন (শেষ: ${item.endDate})`, cls: 'tag-due-ok' };
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(tasks, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `todo-backup-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!Array.isArray(imported)) throw new Error('Invalid format');
+          tasks = imported;
+          saveTasks();
+          renderTasks();
+          alert('ব্যাকআপ সফলভাবে লোড হয়েছে।');
+        } catch (err) {
+          alert('সঠিক JSON ব্যাকআপ ফাইল নির্বাচন করুন।');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderTasks() {
+      const listEl = document.getElementById('task-list');
+      const visible = getFilteredTasks();
+      const total = visible.length;
+      const doneCount = visible.filter(i => i.completed || Number(i.percent) === 100).length;
+      const avg = getAveragePercent(visible);
+      const filterLabel = currentFilter === 'all' ? 'সব' : currentFilter;
+
+      document.getElementById('task-stats').innerText =
+        `${filterLabel} কাজ: ${total}টি | ১০০% সম্পন্ন: ${doneCount}টি`;
+
+      document.getElementById('blue-percent-btn').innerText =
+        `মোট অগ্রগতি (${filterLabel}): ${avg}%`;
+
+      if (!visible.length) {
+        listEl.innerHTML = `<div class="empty-state">এই বিভাগে কোনো কাজ নেই।</div>`;
+        return;
+      }
+
+      listEl.innerHTML = visible.map(item => {
+        const p = Math.max(0, Math.min(100, Number(item.percent) || 0));
+        const isDone = item.completed || p === 100;
+        const isEditing = editingId === item.id;
+        const dueInfo = getDeadlineInfo(item);
+
+        return `
+          <div class="task-item ${isDone ? 'completed' : ''}">
+            <div class="task-top-row">
+              ${
+                isEditing
+                  ? `
+                    <div class="edit-box">
+                      <input type="text" id="edit-text-${item.id}" class="edit-input" value="${escapeHtml(item.text)}">
+                      <div class="edit-dates-row">
+                        <input type="date" id="edit-start-${item.id}" class="date-input" value="${item.startDate || ''}">
+                        <input type="date" id="edit-end-${item.id}" class="date-input" value="${item.endDate || ''}">
+                        <input type="number" id="edit-days-${item.id}" class="days-input" min="1" style="width:90px;" placeholder="দিন" value="${item.targetDays || ''}">
+                      </div>
+                    </div>
+                    <div class="action-group">
+                      <button type="button" class="mini-btn save-edit-btn" onclick="saveEdit(${item.id})">সেভ</button>
+                      <button type="button" class="mini-btn del-btn" onclick="cancelEdit()">বাতিল</button>
+                    </div>
+                  `
+                  : `
+                    <div class="task-main" onclick="toggleComplete(${item.id})">
+                      <div class="check-circle">${isDone ? '✓' : ''}</div>
+                      <div class="task-text">${escapeHtml(item.text)}</div>
+                    </div>
+                    <div class="action-group">
+                      <button type="button" class="mini-btn edit-btn" onclick="startEdit(${item.id})">এডিট</button>
+                      <button type="button" class="mini-btn del-btn" onclick="deleteTask(${item.id})" title="মুছুন">✕</button>
+                    </div>
+                  `
+              }
+            </div>
+
+            <div class="meta-tags">
+              <span class="tag-pill tag-freq">${escapeHtml(item.frequency || 'দৈনিক')}</span>
+              ${item.startDate ? `<span class="tag-pill">শুরু: ${item.startDate}</span>` : ''}
+              ${item.targetDays ? `<span class="tag-pill">টার্গেট: ${item.targetDays} দিন</span>` : ''}
+              ${dueInfo ? `<span class="tag-pill ${dueInfo.cls}">${dueInfo.label}</span>` : ''}
+            </div>
+
+            <div class="progress-row">
+              <div class="arrow-controls">
+                <button type="button" class="arrow-btn" onclick="changePercent(${item.id}, -${STEP_PERCENT})" title="পার্সেন্ট কমান">◀</button>
+                <span class="percent-badge">${p}%</span>
+                <button type="button" class="arrow-btn" onclick="changePercent(${item.id}, ${STEP_PERCENT})" title="পার্সেন্ট বাড়ান">▶</button>
+              </div>
+              <div class="mini-bar-wrap">
+                <div class="mini-bar-fill" style="width: ${p}%;"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderTasks();
+  </script>
+</body>
+</html>
