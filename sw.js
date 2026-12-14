@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rahbar-cache-v6'; // ভার্সন আপডেট করা হলো যাতে নতুন পরিবর্তনগুলো কাজ করে
+const CACHE_NAME = 'rahbar-cache-v7'; // প্রতিবার নতুন বড় পরিবর্তন করলে ভার্সন বদলাবেন (যেমন v8, v9)
 const assets = [
   './',
   './index.html',
@@ -12,33 +12,71 @@ const assets = [
   'https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js'
 ];
 
-// সার্ভিস ওয়ার্কার ইনস্টলেশন এবং ফাইল ক্যাশ করা
+// ১. নতুন সার্ভিস ওয়ার্কার ইনস্টল হলেই অপেক্ষা না করে সক্রিয় হতে প্রস্তুত করা
 self.addEventListener('install', e => {
+  self.skipWaiting();
   e.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
-      console.log('রাহবার অ্যাপের ফাইলগুলো ক্যাশ করা হচ্ছে...');
-      return cache.addAll(assets);
+      return Promise.all(
+        assets.map(url =>
+          cache.add(url).catch(() => {
+            // কোনো বাইরের ফাইল সাময়িক লোড না হলেও পুরো ইনস্টল যেন আটকে না যায়
+          })
+        )
+      );
     })
   );
-  self.skipWaiting(); // নতুন সংস্করণ সাথে সাথে সক্রিয় করতে
 });
 
-// পুরনো ক্যাশ মুছে ফেলা (যাতে মেমোরি পরিষ্কার থাকে)
+// ২. পুরনো ক্যাশ মুছে ফেলা এবং খোলা থাকা সব পেজের নিয়ন্ত্রণ সাথে সাথে নেওয়া
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys => {
       return Promise.all(
         keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
       );
-    })
+    }).then(() => self.clients.claim())
   );
 });
 
-// অফলাইনে ফাইল সরবরাহ করা
+// ৩. পেজ ও ফাইলের অনুরোধ সামলানো
 self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+
+  const isHtmlPage =
+    e.request.mode === 'navigate' ||
+    (e.request.headers.get('accept') && e.request.headers.get('accept').includes('text/html'));
+
+  if (isHtmlPage) {
+    // HTML পেজের ক্ষেত্রে আগে নেটওয়ার্ক থেকে তাজা ফাইল আনা, না পেলে ক্যাশ থেকে দেখানো
+    e.respondWith(
+      fetch(e.request)
+        .then(networkRes => {
+          if (networkRes && networkRes.status === 200) {
+            const copyRes = networkRes.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(e.request, copyRes));
+          }
+          return networkRes;
+        })
+        .catch(() => {
+          return caches.match(e.request).then(cachedRes => cachedRes || caches.match('./index.html'));
+        })
+    );
+    return;
+  }
+
+  // অন্যান্য ফাইল/রিসোর্সের ক্ষেত্রে ক্যাশে থাকলে দেওয়া, না থাকলে নেটওয়ার্ক থেকে এনে ক্যাশে রাখা
   e.respondWith(
-    caches.match(e.request).then(res => {
-      return res || fetch(e.request);
+    caches.match(e.request).then(cachedRes => {
+      if (cachedRes) return cachedRes;
+
+      return fetch(e.request).then(networkRes => {
+        if (networkRes && networkRes.status === 200 && e.request.url.startsWith(self.location.origin)) {
+          const copyRes = networkRes.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(e.request, copyRes));
+        }
+        return networkRes;
+      });
     })
   );
 });
