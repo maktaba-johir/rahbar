@@ -197,7 +197,7 @@
         <a href="https://maktaba-johir.github.io/muhasaba/" class="grid-item line-amal"><div class="verified-badge"><i class="fas fa-check"></i></div><i class="fas fa-edit" style="color:#c0392b"></i><span>মুহাসাবা</span></a>
         <a href="#" class="grid-item line-amal"><i class="fas fa-moon" style="color:#f39c12"></i><span>রমযান</span></a> 
         <a href="#" class="grid-item line-amal"><i class="fas fa-kaaba" style="color:#2c3e50"></i><span>হজ্ব</span></a>
-        <a href="#" class="grid-item line-amal"><i class="fas fa-plus-circle" style="color:#7f8c8d"></i><span>আরো</span></a>
+        <a href="amals.html" class="grid-item line-amal"><i class="fas fa-plus-circle" style="color:#7f8c8d"></i><span>আরো</span></a>
     </div>
 
     <div id="seba-sec" class="category-label"><div class="label-bar" style="background:#e67e22"></div> সেবা</div>
@@ -209,7 +209,7 @@
         <a href="madrasha.html" class="grid-item line-seba"><div class="verified-badge"><i class="fas fa-check"></i></div><i class="fas fa-school" style="color:#d35400"></i><span>মাদরাসা</span></a>
         <a href="https://maktaba-johir.github.io/Questions-of-madrasha/" class="grid-item line-seba"><i class="fas fa-file-signature" style="color:#8e44ad"></i><span>বোর্ডপ্রশ্ন</span></a>
         <a href="https://qiblafinder.withgoogle.com/" class="grid-item line-seba"><i class="fas fa-compass" style="color:#c0392b"></i><span>কিবলা</span></a>
-        <a href="https://www.google.com/maps/search/mosque+near+me" class="grid-item line-seba"><i class="fas fa-mosque" style="color:#1abc9c"></i><span>মসজিদ</span></a>
+        <a href="sebas.html" class="grid-item line-seba"><i class="fas fa-plus-circle" style="color:#7f8c8d"></i><span>আরো</span></a>
     </div>
 
     <div id="bibidh-sec" class="category-label"><div class="label-bar" style="background:#8e44ad"></div> বিবিধ</div>
@@ -221,7 +221,7 @@
         <a href="https://maktaba-johir.github.io/Calculator-Converter/" class="grid-item line-bibidh"><i class="fas fa-calculator" style="color:#3498db"></i><span>ক্যালকুলেটর</span></a>
         <a href="sharai_converter.html" class="grid-item line-bibidh"><div class="verified-badge"><i class="fas fa-check"></i></div><i class="fas fa-scale-balanced" style="color:#e67e22"></i><span>শরয়ী কনভার্টার</span></a>
         <a href="ai_bot.html" class="grid-item line-bibidh"><i class="fas fa-robot" style="color:#1DA1F2"></i><span>AI</span></a>
-        <a href="#" class="grid-item line-bibidh"><i class="fas fa-plus-circle" style="color:#7f8c8d"></i><span>আরো</span></a>
+        <a href="bibidhs.html" class="grid-item line-bibidh"><i class="fas fa-plus-circle" style="color:#7f8c8d"></i><span>আরো</span></a>
     </div>
 
     <div class="author-card">
@@ -263,7 +263,7 @@
         // সার্ভিস ওয়ার্কার
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(err => console.log("SW error: ", err));
+                navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(err => console.log("SW error: ", err));
             });
         }
 
@@ -276,7 +276,7 @@
         }
         initCounter();
 
-        // নামাজের সময় লজিক
+        // নামাজের সময় লজিক
         const basePrayerTimes = [
             { name: "ফজর", start: "05:15", end: "06:30" },
             { name: "ইশরাক", start: "06:45", end: "12:00" },
