@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নিউজ — বিশ্ব সংবাদ হাব (বাংলা, আরবী, উর্দু, ফার্সী, ইংরেজী)</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #131d31;
+      --card: #19263f;
+      --card-hover: #213254;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --border: #2b3d5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 72px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 18, 32, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .search-box {
+      flex: 1 1 210px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #051926;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      filter: brightness(1.06);
+    }
+
+    button.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    button.danger:hover {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: var(--danger);
+    }
+
+    .bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bar-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      scrollbar-width: thin;
+    }
+
+    .pill-btn {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: #051926;
+      border-color: var(--accent);
+    }
+
+    .pill-btn.country-pill.active {
+      background: #10b981;
+      color: #042117;
+      border-color: #10b981;
+    }
+
+    main {
+      max-width: 1220px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 0 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 12px;
+    }
+
+    .news-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+
+    .news-card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+
+    .rank-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 0.68rem;
+      color: var(--muted);
+      background: rgba(11, 18, 32, 0.75);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .top-actions {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      display: flex;
+      gap: 2px;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: none;
+      padding: 3px 5px;
+      font-size: 0.85rem;
+      line-height: 1;
+      color: var(--muted);
+      border-radius: 6px;
+    }
+
+    .mini-btn:hover {
+      background: rgba(11, 18, 32, 0.7);
+      color: var(--text);
+    }
+
+    .mini-btn.fav-active {
+      color: var(--gold);
+    }
+
+    .logo-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      margin-top: 8px;
+      overflow: hidden;
+      padding: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .logo-box svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+    }
+
+    .news-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .news-meta {
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .news-submeta {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      width: 100%;
+      display: flex;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .open-btn, .inside-btn {
+      flex: 1;
+      padding: 6px 6px;
+      font-size: 0.74rem;
+      border-radius: 8px;
+      background: rgba(11, 18, 32, 0.78);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .open-btn:hover, .inside-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .modal.wide {
+      max-width: 940px;
+      height: 85vh;
+    }
+
+    .modal h2 {
+      font-size: 1.05rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .inline-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .inline-row > input,
+    .inline-row > select {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .field input, .field select, .field textarea {
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      width: 100%;
+    }
+
+    .field textarea {
+      min-height: 70px;
+      font-family: monospace;
+      resize: vertical;
+    }
+
+    .helper-text {
+      font-size: 0.73rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .helper-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .helper-link-btn {
+      font-size: 0.73rem;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(11, 18, 32, 0.78);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .preview-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(11, 18, 32, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .cat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-frame {
+      flex: 1;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .note-box {
+      margin-top: 26px;
+      background: rgba(25, 38, 63, 0.7);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 0.81rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0b1220;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-row">
+        <h1>নিউজ — বিশ্ব সংবাদ হাব <span class="badge">বাংলা • আরবী • উর্দু • ফার্সী • ইংরেজী</span></h1>
+      </div>
+
+      <div class="controls-row">
+        <input id="searchInput" class="search-box" type="text" placeholder="পত্রিকা, চ্যানেল, দেশ বা ভাষা খুঁজুন..." />
+        <button id="openAddNewsBtn" class="primary">+ নতুন নিউজ যুক্ত করুন</button>
+        <button id="openCountryModalBtn">দেশ/ক্যাটাগরি সাজান</button>
+        <button id="exportNewsJsonBtn">ব্যাকআপ (JSON)</button>
+        <button id="importNewsJsonBtn">রিস্টোর</button>
+        <input id="importNewsFileInput" type="file" accept="application/json,.json" style="display:none;" />
+        <button id="resetNewsOrderBtn">ক্রম রিসেট</button>
+      </div>
+
+      <div class="bar-group">
+        <div class="bar-label">ভাষা ভিত্তিক ফিল্টার (শুধুমাত্র নির্ধারিত ৫টি ভাষা)</div>
+        <div id="languageBar" class="pill-row"></div>
+      </div>
+
+      <div class="bar-group">
+        <div class="bar-label">দেশ ও বিভাগ ভিত্তিক ক্যাটাগরি</div>
+        <div id="countryBar" class="pill-row"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="favSection" style="display:none;">
+      <div class="section-head">
+        <span>পছন্দের নিউজ সোর্স</span>
+      </div>
+      <div id="favGrid" class="grid"></div>
+    </div>
+
+    <div class="section-head">
+      <span id="listTitle">সকল নিউজ সোর্স</span>
+      <span id="countText"></span>
+    </div>
+    <div id="newsGrid" class="grid"></div>
+
+    <div class="note-box">
+      <strong>নিউজ হাবের বৈশিষ্ট্য:</strong> এখানে শুধুমাত্র <strong>বাংলা, আরবী, উর্দু, ফার্সী ও ইংরেজী</strong> ভাষার নিউজ সোর্স রাখা হয়েছে। বাংলাদেশের জাতীয় দৈনিক, অনলাইন পোর্টাল, টিভি নিউজ, ইংরেজী পত্রিকা ও আন্তর্জাতিক সংবাদমাধ্যম যুক্ত করা হয়েছে, এবং যেকোনো নতুন সোর্স বা লোগো নিজে থেকেও যোগ ও সাজানো যাবে।
+    </div>
+  </main>
+
+  <!-- নিউজ যুক্ত / এডিট Modal -->
+  <div id="newsModal" class="modal-backdrop">
+    <div class="modal">
+      <h2 id="newsModalTitle">নতুন নিউজ সোর্স যুক্ত করুন</h2>
+
+      <div class="field">
+        <label for="newsNameInput">নিউজ সাইট বা চ্যানেলের নাম</label>
+        <input id="newsNameInput" type="text" placeholder="যেমন: আল-জাজিরা আরবী / ডন উর্দু" />
+      </div>
+
+      <div class="field">
+        <label for="newsUrlInput">নিউজ ওয়েবসাইটের লিংক (URL)</label>
+        <input id="newsUrlInput" type="url" placeholder="https://example.com" />
+      </div>
+
+      <div class="field">
+        <label for="newsLangSelect">ভাষা নির্বাচন করুন (শুধুমাত্র নির্ধারিত ৫ ভাষা)</label>
+        <select id="newsLangSelect">
+          <option value="বাংলা">বাংলা</option>
+          <option value="আরবী">আরবী</option>
+          <option value="উর্দু">উর্দু</option>
+          <option value="ফার্সী">ফার্সী</option>
+          <option value="ইংরেজী">ইংরেজী</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="newsCountrySelect">দেশ / ক্যাটাগরি (অথবা সাথে সাথে নতুন দেশ/ক্যাটাগরি বানান)</label>
+        <select id="newsCountrySelect"></select>
+        <div class="inline-row" style="margin-top:3px;">
+          <input id="quickCountryInput" type="text" placeholder="নতুন দেশ বা ক্যাটাগরির নাম লিখুন..." />
+          <button type="button" id="quickCountryAddBtn">+ যোগ</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="newsLogoTypeSelect">লোগো সোর্স নির্বাচন করুন</label>
+        <select id="newsLogoTypeSelect">
+          <option value="auto_favicon">ওয়েবসাইটের আসল/ফ্রি লোগো (Favicon/Icon)</option>
+          <option value="upload_image">মোবাইল বা গ্যালারি থেকে লোগো/ছবি আপলোড</option>
+          <option value="custom_image">ইন্টারনেট থেকে ছবির লিংক (Image URL)</option>
+          <option value="custom_svg">নিজস্ব SVG লোগো কোড</option>
+        </select>
+      </div>
+
+      <div class="field" id="uploadField" style="display:none;">
+        <label for="newsLogoFileInput">মোবাইল বা ডিভাইস থেকে ছবি/লোগো ফাইল নিন</label>
+        <input id="newsLogoFileInput" type="file" accept="image/*,.svg" />
+        <span class="helper-text">ছবি বা লোগো নিলে সেটি সংকুচিত হয়ে অফলাইনেও সেভ থাকবে।</span>
+      </div>
+
+      <div class="field" id="urlLogoField" style="display:none;">
+        <label for="newsLogoUrlInput">ছবি বা লোগোর সরাসরি লিংক (URL)</label>
+        <div class="inline-row">
+          <input id="newsLogoUrlInput" type="url" placeholder="https://example.com/logo.png" />
+          <button type="button" id="fetchLogoBtn">ফ্রি লোগো আনুন</button>
+        </div>
+        <div class="helper-links">
+          <a class="helper-link-btn" href="https://svgrepo.com" target="_blank" rel="noopener noreferrer">SVG Repo (ফ্রি লোগো)</a>
+          <a class="helper-link-btn" href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+        </div>
+      </div>
+
+      <div class="field" id="svgLogoField" style="display:none;">
+        <label for="newsLogoSvgInput">SVG কোড (&lt;svg&gt;...&lt;/svg&gt;)</label>
+        <textarea id="newsLogoSvgInput" placeholder='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>'></textarea>
+      </div>
+
+      <div class="field">
+        <label>লোগো ব্যাকগ্রাউন্ড ও লাইভ প্রিভিউ</label>
+        <div class="preview-strip">
+          <div id="newsLogoPreview" class="logo-box" style="margin-top:0;"></div>
+          <input id="newsLogoBgInput" type="color" value="#ffffff" style="width:52px; height:36px; padding:2px;" />
+          <span class="helper-text" style="flex:1;">কার্ডে যেভাবে দেখাবে</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="deleteNewsBtn" class="danger" style="display:none; margin-right:auto;">ডিলিট</button>
+        <button id="cancelNewsModalBtn">বাতিল</button>
+        <button id="saveNewsBtn" class="primary">সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- দেশ ও ক্যাটাগরি সাজানোর Modal -->
+  <div id="countryModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>দেশ ও ক্যাটাগরি যোগ, ক্রম ও পরিচালনা</h2>
+      <div class="field">
+        <label for="newCountryInput">নতুন দেশ বা ক্যাটাগরির নাম</label>
+        <div class="inline-row">
+          <input id="newCountryInput" type="text" placeholder="যেমন: তুরস্ক, ফিলিস্তিন বা আন্তর্জাতিক" />
+          <button id="addCountryBtn" class="primary">যোগ করুন</button>
+        </div>
+      </div>
+      <div id="countryManageList" class="cat-list"></div>
+      <div class="modal-actions">
+        <button id="closeCountryModalBtn">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ইন-পেজ প্রিভিউ Modal -->
+  <div id="viewerModal" class="modal-backdrop">
+    <div class="modal wide">
+      <div class="viewer-head">
+        <h2 id="viewerTitle">নিউজ প্রিভিউ</h2>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <a id="viewerExtLink" href="#" target="_blank" rel="noopener noreferrer" class="open-btn" style="padding:7px 11px;">নতুন ট্যাবে খুলুন</a>
+          <button id="closeViewerBtn">বন্ধ করুন</button>
+        </div>
+      </div>
+      <div class="helper-text">কিছু সংবাদ সাইট নিরাপত্তা কারণে ভেতরের ফ্রেমে না খুললে <strong>নতুন ট্যাবে খুলুন</strong> চাপুন।</div>
+      <iframe id="viewerFrame" class="viewer-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const ALLOWED_LANGUAGES = ["বাংলা", "আরবী", "উর্দু", "ফার্সী", "ইংরেজী"];
+
+    const DEFAULT_COUNTRIES = [
+      "বাংলাদেশ",
+      "কাতার ও আরব বিশ্ব",
+      "যুক্তরাজ্য ও বিশ্ব",
+      "যুক্তরাষ্ট্র",
+      "পাকিস্তান",
+      "ইরান ও ফার্সী বিশ্ব",
+      "তুরস্ক ও মধ্যপ্রাচ্য"
+    ];
+
+    const FALLBACK_SVG = '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm2 0v13h10V5H6zm2 2h6v4H8V7zm0 6h6v2H8v-2z"/></svg>';
+
+    function faviconFor(url) {
+      try {
+        const host = new URL(url).hostname;
+        return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`;
+      } catch {
+        return "";
+      }
+    }
+
+    const DEFAULT_NEWS = [
+      // বাংলাদেশ — জাতীয় দৈনিক ও অনলাইন পোর্টাল (বাংলা)
+      { id: "amar_desh_bn", name: "আমার দেশ", url: "https://www.dailyamardesh.com/", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 0 },
+      { id: "prothom_alo_bn", name: "প্রথম আলো", url: "https://www.prothomalo.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 1 },
+      { id: "bd_pratidin_bn", name: "বাংলাদেশ প্রতিদিন", url: "https://www.bd-pratidin.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 2 },
+      { id: "kaler_kantho_bn", name: "কালের কণ্ঠ", url: "https://www.kalerkantho.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 3 },
+      { id: "jugantor_bn", name: "যুগান্তর", url: "https://www.jugantor.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 4 },
+      { id: "samakal_bn", name: "সমকাল", url: "https://samakal.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 5 },
+      { id: "ittefaq_bn", name: "দৈনিক ইত্তেফাক", url: "https://www.ittefaq.com.bd", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 6 },
+      { id: "bdnews24_bn", name: "বিডিনিউজ টোয়েন্টিফোর", url: "https://bangla.bdnews24.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 7 },
+      { id: "banglanews24_bn", name: "বাংলানিউজ২৪", url: "https://www.banglanews24.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 8 },
+      { id: "jagonews24_bn", name: "জাগো নিউজ২৪", url: "https://www.jagonews24.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 9 },
+      { id: "dhaka_post_bn", name: "ঢাকা পোস্ট", url: "https://www.dhakapost.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 10 },
+      { id: "manab_zamin_bn", name: "মানবজমিন", url: "https://mzamin.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 11 },
+      { id: "naya_diganta_bn", name: "নয়া দিগন্ত", url: "https://dailynayadiganta.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 12 },
+      { id: "inqilab_bn", name: "দৈনিক ইনকিলাব", url: "https://dailyinqilab.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 13 },
+      { id: "bhorer_kagoj_bn", name: "ভোরের কাগজ", url: "https://www.bhorerkagoj.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 14 },
+      { id: "desh_rupantor_bn", name: "দেশ রূপান্তর", url: "https://www.deshrupantor.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 15 },
+      { id: "ajker_patrika_bn", name: "আজকের পত্রিকা", url: "https://www.ajkerpatrika.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 16 },
+      { id: "dainik_bangla_bn", name: "দৈনিক বাংলা", url: "https://www.dainikbangla.com.bd", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 17 },
+      { id: "bonik_barta_bn", name: "বণিক বার্তা", url: "https://bonikbarta.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 18 },
+      { id: "share_biz_bn", name: "শেয়ার বিজ", url: "https://sharebiz.net", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 19 },
+      { id: "dainik_azadi_bn", name: "দৈনিক আজাদী", url: "https://daikhabor.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 20 },
+
+      // বাংলাদেশ — টিভি ও ডিজিটাল নিউজ চ্যানেল (বাংলা)
+      { id: "somoy_tv_bn", name: "সময় টিভি", url: "https://www.somoynews.tv", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 21 },
+      { id: "jamuna_tv_bn", name: "যমুনা টেলিভিশন", url: "https://jamuna.tv", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 22 },
+      { id: "channel24_bn", name: "চ্যানেল ২৪", url: "https://www.channel24bd.tv", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 23 },
+      { id: "independent_tv_bn", name: "ইন্ডিপেন্ডেন্ট টেলিভিশন", url: "https://www.independent24.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 24 },
+      { id: "ntv_bd_bn", name: "এনটিভি নিউজ", url: "https://www.ntvbd.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 25 },
+      { id: "rtv_bd_bn", name: "আরটিভি নিউজ", url: "https://www.rtvonline.com", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 26 },
+      { id: "ekattor_tv_bn", name: "একাত্তর টিভি", url: "https://ekattor.tv", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 27 },
+      { id: "dbc_news_bn", name: "ডিবিসি নিউজ", url: "https://dbcnews.tv", language: "বাংলা", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 28 },
+
+      // আন্তর্জাতিক বাংলা
+      { id: "bbc_bangla", name: "বিবিসি বাংলা", url: "https://www.bbc.com/bengali", language: "বাংলা", country: "যুক্তরাজ্য ও বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 29 },
+      { id: "dw_bangla", name: "ডয়চে ভেলে বাংলা", url: "https://www.dw.com/bn", language: "বাংলা", country: "যুক্তরাজ্য ও বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 30 },
+
+      // বাংলাদেশ — ইংরেজী পত্রিকা
+      { id: "daily_star_en", name: "The Daily Star", url: "https://www.thedailystar.net", language: "ইংরেজী", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 31 },
+      { id: "dhaka_tribune_en", name: "Dhaka Tribune", url: "https://www.dhakatribune.com", language: "ইংরেজী", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 32 },
+      { id: "tbs_en", name: "The Business Standard", url: "https://www.tbsnews.net", language: "ইংরেজী", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 33 },
+      { id: "financial_express_en", name: "The Financial Express", url: "https://thefinancialexpress.com.bd", language: "ইংরেজী", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 34 },
+      { id: "new_age_en", name: "New Age BD", url: "https://www.newagebd.net", language: "ইংরেজী", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 35 },
+      { id: "daily_sun_en", name: "Daily Sun", url: "https://www.daily-sun.com", language: "ইংরেজী", country: "বাংলাদেশ", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 36 },
+
+      // আরবী
+      { id: "aljazeera_ar", name: "الجزيرة نت (আল-জাজিরা)", url: "https://www.aljazeera.net/", language: "আরবী", country: "কাতার ও আরব বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 37 },
+      { id: "bbc_arabic", name: "BBC عربي (বিবিসি আরবী)", url: "https://www.bbc.com/arabic", language: "আরবী", country: "যুক্তরাজ্য ও বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 38 },
+      { id: "skynews_ar", name: "سكاي نيوز عربية", url: "https://www.skynewsarabia.com", language: "আরবী", country: "কাতার ও আরব বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 39 },
+      { id: "alarabiya_ar", name: "العربية (আল-আরাবিয়া)", url: "https://www.alarabiya.net", language: "আরবী", country: "কাতার ও আরব বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 40 },
+      { id: "asharq_alawsat_ar", name: "الشرق الأوسط", url: "https://aawsat.com", language: "আরবী", country: "যুক্তরাজ্য ও বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 41 },
+
+      // উর্দু
+      { id: "jang_ur", name: "روزنامہ جنگ (ডেইলি জং)", url: "https://jang.com.pk/", language: "উর্দু", country: "পাকিস্তান", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 42 },
+      { id: "bbc_urdu", name: "BBC اردو (বিবিসি উর্দু)", url: "https://www.bbc.com/urdu", language: "উর্দু", country: "যুক্তরাজ্য ও বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 43 },
+      { id: "express_ur", name: "ایکسپریس نیوز اردو", url: "https://www.express.pk", language: "উর্দু", country: "পাকিস্তান", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 44 },
+      { id: "alarabiya_urdu", name: "العربیۃ اُردو", url: "https://urdu.alarabiya.net/", language: "উর্দু", country: "কাতার ও আরব বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 45 },
+
+      // ফার্সী
+      { id: "bbc_persian", name: "بی‌بی‌سی فارسی (বিবিসি ফার্সী)", url: "https://www.bbc.com/persian", language: "ফার্সী", country: "যুক্তরাজ্য ও বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 46 },
+      { id: "tasnim_fa", name: "خبرگزاری تسنیم (তাসনিম)", url: "https://www.tasnimnews.com/fa", language: "ফার্সী", country: "ইরান ও ফার্সী বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 47 },
+      { id: "irna_fa", name: "ایرنا فارسی (ইরনা)", url: "https://irna.ir", language: "ফার্সী", country: "ইরান ও ফার্সী বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 48 },
+
+      // ইংরেজী — আন্তর্জাতিক
+      { id: "aljazeera_en", name: "Al Jazeera English", url: "https://www.aljazeera.com", language: "ইংরেজী", country: "কাতার ও আরব বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 49 },
+      { id: "bbc_en", name: "BBC News", url: "https://www.bbc.com/news", language: "ইংরেজী", country: "যুক্তরাজ্য ও বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 50 },
+      { id: "reuters_en", name: "Reuters", url: "https://www.reuters.com", language: "ইংরেজী", country: "যুক্তরাজ্য ও বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 51 },
+      { id: "dawn_en", name: "Dawn News", url: "https://www.dawn.com", language: "ইংরেজী", country: "পাকিস্তান", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 52 },
+      { id: "tribune_en", name: "The Express Tribune", url: "https://tribune.com.pk", language: "ইংরেজী", country: "পাকিস্তান", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 53 },
+      { id: "tasnim_en", name: "Tasnim News (English)", url: "https://www.tasnimnews.ir/en", language: "ইংরেজী", country: "ইরান ও ফার্সী বিশ্ব", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 54 },
+      { id: "ap_en", name: "AP News", url: "https://apnews.com", language: "ইংরেজী", country: "যুক্তরাষ্ট্র", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 55 },
+      { id: "nyt_en", name: "The New York Times", url: "https://www.nytimes.com", language: "ইংরেজী", country: "যুক্তরাষ্ট্র", logoType: "auto_favicon", logoBg: "#ffffff", baseRank: 56 }
+    ];
+
+    const STORAGE_KEY = "rahbar_world_news_hub_v2";
+
+    let state = loadState();
+    let activeLang = "সব ভাষা";
+    let activeCountry = "সব দেশ";
+    let searchQuery = "";
+    let editingId = null;
+    let uploadedImgData = "";
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function normalizeLanguage(lang) {
+      return ALLOWED_LANGUAGES.includes(lang) ? lang : "ইংরেজী";
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return {
+            clicks: {},
+            favorites: ["amar_desh_bn", "prothom_alo_bn", "bd_pratidin_bn", "aljazeera_ar", "bbc_urdu", "bbc_persian", "aljazeera_en"],
+            countries: [...DEFAULT_COUNTRIES],
+            customNews: [],
+            overrides: {},
+            hiddenDefaults: []
+          };
+        }
+        const p = JSON.parse(raw);
+        return {
+          clicks: p.clicks || {},
+          favorites: Array.isArray(p.favorites) ? p.favorites : [],
+          countries: Array.isArray(p.countries) && p.countries.length ? p.countries : [...DEFAULT_COUNTRIES],
+          customNews: Array.isArray(p.customNews) ? p.customNews.map(n => ({ ...n, language: normalizeLanguage(n.language) })) : [],
+          overrides: p.overrides && typeof p.overrides === "object" ? p.overrides : {},
+          hiddenDefaults: Array.isArray(p.hiddenDefaults) ? p.hiddenDefaults : []
+        };
+      } catch {
+        return {
+          clicks: {},
+          favorites: [],
+          countries: [...DEFAULT_COUNTRIES],
+          customNews: [],
+          overrides: {},
+          hiddenDefaults: []
+        };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function ensureCountry(name) {
+      const clean = (name || "").trim();
+      if (!clean) return null;
+      if (!state.countries.includes(clean)) {
+        state.countries.push(clean);
+        saveState();
+      }
+      return clean;
+    }
+
+    function getAllNews() {
+      const defaults = DEFAULT_NEWS
+        .filter(item => !state.hiddenDefaults.includes(item.id))
+        .map(item => {
+          const ov = state.overrides[item.id] || {};
+          return {
+            ...item,
+            ...ov,
+            language: normalizeLanguage(ov.language || item.language)
+          };
+        });
+
+      const customs = state.customNews.map((item, idx) => ({
+        ...item,
+        language: normalizeLanguage(item.language),
+        baseRank: 100 + idx
+      }));
+
+      return [...defaults, ...customs].sort((a, b) => {
+        const cA = state.clicks[a.id] || 0;
+        const cB = state.clicks[b.id] || 0;
+        if (cB !== cA) return cB - cA;
+        return (a.baseRank || 999) - (b.baseRank || 999);
+      });
+    }
+
+    function getAllCountries(list) {
+      const extra = list.map(i => i.country).filter(c => c && !state.countries.includes(c));
+      return [...new Set([...state.countries, ...extra])];
+    }
+
+    function renderLanguageBar() {
+      const bar = document.getElementById("languageBar");
+      const langs = ["সব ভাষা", ...ALLOWED_LANGUAGES];
+      bar.innerHTML = "";
+
+      langs.forEach(lang => {
+        const btn = document.createElement("button");
+        btn.className = `pill-btn ${activeLang === lang ? "active" : ""}`;
+        btn.textContent = lang;
+        btn.addEventListener("click", () => {
+          activeLang = lang;
+          render();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderCountryBar(list) {
+      const bar = document.getElementById("countryBar");
+      const countries = ["সব দেশ", ...getAllCountries(list)];
+      if (!countries.includes(activeCountry)) activeCountry = "সব দেশ";
+      bar.innerHTML = "";
+
+      countries.forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = `pill-btn country-pill ${activeCountry === c ? "active" : ""}`;
+        btn.textContent = c;
+        btn.addEventListener("click", () => {
+          activeCountry = c;
+          render();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderLogoInto(box, item) {
+      box.innerHTML = "";
+      box.style.background = item.logoBg || "#ffffff";
+
+      if (item.logoType === "upload_image" && item.uploadedImg) {
+        const img = document.createElement("img");
+        img.src = item.uploadedImg;
+        img.alt = item.name;
+        img.onerror = () => { box.innerHTML = FALLBACK_SVG; };
+        box.appendChild(img);
+        return;
+      }
+
+      if (item.logoType === "custom_image" && item.customImgUrl) {
+        const img = document.createElement("img");
+        img.src = item.customImgUrl;
+        img.alt = item.name;
+        img.onerror = () => {
+          const fb = faviconFor(item.url);
+          if (fb && img.src !== fb) {
+            img.src = fb;
+          } else {
+            box.innerHTML = FALLBACK_SVG;
+          }
+        };
+        box.appendChild(img);
+        return;
+      }
+
+      if (item.logoType === "custom_svg" && item.customSvg && item.customSvg.trim().toLowerCase().startsWith("<svg")) {
+        box.innerHTML = item.customSvg;
+        return;
+      }
+
+      const iconUrl = faviconFor(item.url);
+      if (iconUrl) {
+        const img = document.createElement("img");
+        img.src = iconUrl;
+        img.alt = item.name;
+        img.onerror = () => { box.innerHTML = FALLBACK_SVG; };
+        box.appendChild(img);
+      } else {
+        box.innerHTML = FALLBACK_SVG;
+      }
+    }
+
+    function recordClick(id) {
+      state.clicks[id] = (state.clicks[id] || 0) + 1;
+      saveState();
+      setTimeout(render, 120);
+    }
+
+    function createNewsCard(item, idx) {
+      const card = document.createElement("div");
+      card.className = "news-card";
+
+      const rank = document.createElement("span");
+      rank.className = "rank-tag";
+      rank.textContent = `#${idx + 1}`;
+
+      const topActions = document.createElement("div");
+      topActions.className = "top-actions";
+
+      const editBtn = document.createElement("button");
+      editBtn.className = "mini-btn";
+      editBtn.title = "এডিট করুন";
+      editBtn.textContent = "✎";
+      editBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openEditNewsModal(item);
+      });
+
+      const favBtn = document.createElement("button");
+      const isFav = state.favorites.includes(item.id);
+      favBtn.className = `mini-btn ${isFav ? "fav-active" : ""}`;
+      favBtn.title = "পছন্দে যুক্ত/বাদ দিন";
+      favBtn.textContent = isFav ? "★" : "☆";
+      favBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (state.favorites.includes(item.id)) {
+          state.favorites = state.favorites.filter(x => x !== item.id);
+        } else {
+          state.favorites.push(item.id);
+        }
+        saveState();
+        render();
+      });
+
+      topActions.append(editBtn, favBtn);
+
+      const logoBox = document.createElement("div");
+      logoBox.className = "logo-box";
+      renderLogoInto(logoBox, item);
+
+      const name = document.createElement("div");
+      name.className = "news-name";
+      name.textContent = item.name;
+
+      const meta = document.createElement("div");
+      meta.className = "news-meta";
+      meta.textContent = `${item.language} • ${item.country}`;
+
+      const submeta = document.createElement("div");
+      submeta.className = "news-submeta";
+      const clicks = state.clicks[item.id] || 0;
+      submeta.textContent = clicks > 0 ? `${clicks} বার পঠিত` : "নিউজ লিংক";
+
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+
+      const openA = document.createElement("a");
+      openA.className = "open-btn";
+      openA.href = item.url;
+      openA.target = "_blank";
+      openA.rel = "noopener noreferrer";
+      openA.textContent = "খুলুন";
+      openA.addEventListener("click", (e) => {
+        e.stopPropagation();
+        recordClick(item.id);
+      });
+
+      const insideBtn = document.createElement("button");
+      insideBtn.type = "button";
+      insideBtn.className = "inside-btn";
+      insideBtn.textContent = "ভেতরে";
+      insideBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        recordClick(item.id);
+        openViewer(item);
+      });
+
+      actions.append(openA, insideBtn);
+
+      card.addEventListener("click", () => {
+        recordClick(item.id);
+        window.open(item.url, "_blank", "noopener,noreferrer");
+      });
+
+      card.append(rank, topActions, logoBox, name, meta, submeta, actions);
+      return card;
+    }
+
+    function render() {
+      const all = getAllNews();
+      renderLanguageBar();
+      renderCountryBar(all);
+
+      const favSection = document.getElementById("favSection");
+      const favGrid = document.getElementById("favGrid");
+      const favItems = all.filter(i => state.favorites.includes(i.id));
+
+      if (favItems.length > 0 && activeLang === "সব ভাষা" && activeCountry === "সব দেশ" && !searchQuery.trim()) {
+        favSection.style.display = "block";
+        favGrid.innerHTML = "";
+        favItems.forEach((it, i) => favGrid.appendChild(createNewsCard(it, i)));
+      } else {
+        favSection.style.display = "none";
+      }
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = all.filter(item => {
+        const okLang = activeLang === "সব ভাষা" || item.language === activeLang;
+        const okCountry = activeCountry === "সব দেশ" || item.country === activeCountry;
+        const okSearch = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.language.toLowerCase().includes(q) ||
+          item.country.toLowerCase().includes(q);
+        return okLang && okCountry && okSearch;
+      });
+
+      const grid = document.getElementById("newsGrid");
+      grid.innerHTML = "";
+      filtered.forEach((item, idx) => grid.appendChild(createNewsCard(item, idx)));
+
+      document.getElementById("listTitle").textContent = `${activeLang} — ${activeCountry}`;
+      document.getElementById("countText").textContent = `মোট: ${filtered.length}টি`;
+    }
+
+    const newsModal = document.getElementById("newsModal");
+
+    function updateNewsLogoPreview() {
+      const box = document.getElementById("newsLogoPreview");
+      const type = document.getElementById("newsLogoTypeSelect").value;
+      renderLogoInto(box, {
+        name: document.getElementById("newsNameInput").value || "News",
+        url: document.getElementById("newsUrlInput").value.trim(),
+        logoType: type,
+        uploadedImg: uploadedImgData,
+        customImgUrl: document.getElementById("newsLogoUrlInput").value.trim(),
+        customSvg: document.getElementById("newsLogoSvgInput").value.trim(),
+        logoBg: document.getElementById("newsLogoBgInput").value
+      });
+    }
+
+    function toggleLogoInputs(type) {
+      document.getElementById("uploadField").style.display = type === "upload_image" ? "flex" : "none";
+      document.getElementById("urlLogoField").style.display = type === "custom_image" ? "flex" : "none";
+      document.getElementById("svgLogoField").style.display = type === "custom_svg" ? "flex" : "none";
+      updateNewsLogoPreview();
+    }
+
+    function populateCountrySelect(selected) {
+      const sel = document.getElementById("newsCountrySelect");
+      const allCountries = getAllCountries(getAllNews());
+      sel.innerHTML = "";
+      allCountries.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        if (c === selected) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function compressLogo(file, cb) {
+      if (file.type === "image/svg+xml" || file.name.toLowerCase().endsWith(".svg")) {
+        const r = new FileReader();
+        r.onload = () => cb(String(r.result || ""));
+        r.readAsDataURL(file);
+        return;
+      }
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const max = 128;
+          let w = img.width, h = img.height;
+          if (w > h) { if (w > max) { h = Math.round((h * max) / w); w = max; } }
+          else { if (h > max) { w = Math.round((w * max) / h); h = max; } }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          cb(canvas.toDataURL("image/png", 0.85));
+        };
+        img.onerror = () => cb(String(r.result || ""));
+        img.src = String(r.result || "");
+      };
+      r.readAsDataURL(file);
+    }
+
+    document.getElementById("openAddNewsBtn").addEventListener("click", () => {
+      editingId = null;
+      uploadedImgData = "";
+      document.getElementById("newsModalTitle").textContent = "নতুন নিউজ সোর্স যুক্ত করুন";
+      document.getElementById("newsNameInput").value = "";
+      document.getElementById("newsUrlInput").value = "";
+      document.getElementById("newsLangSelect").value = activeLang !== "সব ভাষা" ? activeLang : "বাংলা";
+      document.getElementById("quickCountryInput").value = "";
+      document.getElementById("newsLogoTypeSelect").value = "auto_favicon";
+      document.getElementById("newsLogoFileInput").value = "";
+      document.getElementById("newsLogoUrlInput").value = "";
+      document.getElementById("newsLogoSvgInput").value = "";
+      document.getElementById("newsLogoBgInput").value = "#ffffff";
+      document.getElementById("deleteNewsBtn").style.display = "none";
+      populateCountrySelect(activeCountry !== "সব দেশ" ? activeCountry : (state.countries[0] || "বাংলাদেশ"));
+      toggleLogoInputs("auto_favicon");
+      newsModal.classList.add("open");
+    });
+
+    function openEditNewsModal(item) {
+      editingId = item.id;
+      uploadedImgData = item.uploadedImg || "";
+      document.getElementById("newsModalTitle").textContent = `"${item.name}" এডিট করুন`;
+      document.getElementById("newsNameInput").value = item.name;
+      document.getElementById("newsUrlInput").value = item.url;
+      document.getElementById("newsLangSelect").value = normalizeLanguage(item.language);
+      document.getElementById("quickCountryInput").value = "";
+      document.getElementById("newsLogoTypeSelect").value = item.logoType || "auto_favicon";
+      document.getElementById("newsLogoFileInput").value = "";
+      document.getElementById("newsLogoUrlInput").value = item.customImgUrl || "";
+      document.getElementById("newsLogoSvgInput").value = item.customSvg || "";
+      document.getElementById("newsLogoBgInput").value = item.logoBg || "#ffffff";
+      document.getElementById("deleteNewsBtn").style.display = "inline-block";
+      populateCountrySelect(item.country);
+      toggleLogoInputs(item.logoType || "auto_favicon");
+      newsModal.classList.add("open");
+    }
+
+    document.getElementById("cancelNewsModalBtn").addEventListener("click", () => {
+      newsModal.classList.remove("open");
+    });
+
+    document.getElementById("newsLogoTypeSelect").addEventListener("change", (e) => {
+      toggleLogoInputs(e.target.value);
+    });
+
+    document.getElementById("newsLogoFileInput").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      compressLogo(f, (dataUrl) => {
+        uploadedImgData = dataUrl;
+        updateNewsLogoPreview();
+        showToast("লোগো যুক্ত হয়েছে");
+      });
+    });
+
+    document.getElementById("fetchLogoBtn").addEventListener("click", () => {
+      let raw = document.getElementById("newsUrlInput").value.trim();
+      if (!raw) { alert("আগে নিউজ ওয়েবসাইটের লিংক দিন।"); return; }
+      if (!/^https?:\/\//i.test(raw)) raw = "https://" + raw;
+      const ic = faviconFor(raw);
+      if (ic) {
+        document.getElementById("newsLogoUrlInput").value = ic;
+        updateNewsLogoPreview();
+        showToast("ফ্রি লোগো লিংক বসানো হয়েছে");
+      }
+    });
+
+    document.getElementById("quickCountryAddBtn").addEventListener("click", () => {
+      const inp = document.getElementById("quickCountryInput");
+      const created = ensureCountry(inp.value);
+      if (!created) { alert("নতুন দেশ বা ক্যাটাগরির নাম লিখুন।"); return; }
+      populateCountrySelect(created);
+      inp.value = "";
+      render();
+      showToast(`"${created}" যুক্ত হয়েছে`);
+    });
+
+    ["newsNameInput", "newsUrlInput", "newsLogoUrlInput", "newsLogoSvgInput", "newsLogoBgInput"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateNewsLogoPreview);
+    });
+
+    document.getElementById("saveNewsBtn").addEventListener("click", () => {
+      const name = document.getElementById("newsNameInput").value.trim();
+      let url = document.getElementById("newsUrlInput").value.trim();
+      const language = normalizeLanguage(document.getElementById("newsLangSelect").value);
+      const quickC = document.getElementById("quickCountryInput").value.trim();
+      let country = document.getElementById("newsCountrySelect").value;
+      const logoType = document.getElementById("newsLogoTypeSelect").value;
+      const customImgUrl = document.getElementById("newsLogoUrlInput").value.trim();
+      const customSvg = document.getElementById("newsLogoSvgInput").value.trim();
+      const logoBg = document.getElementById("newsLogoBgInput").value;
+
+      if (quickC) {
+        country = ensureCountry(quickC) || country;
+      } else {
+        ensureCountry(country);
+      }
+
+      if (!name || !url) {
+        alert("নিউজ সাইটের নাম এবং লিংক দিন।");
+        return;
+      }
+      if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+
+      const payload = {
+        name, url, language, country,
+        logoType, uploadedImg: uploadedImgData, customImgUrl, customSvg, logoBg
+      };
+
+      if (editingId) {
+        const idx = state.customNews.findIndex(x => x.id === editingId);
+        if (idx !== -1) state.customNews[idx] = { ...state.customNews[idx], ...payload };
+        else state.overrides[editingId] = payload;
+        showToast("আপডেট সেভ হয়েছে");
+      } else {
+        state.customNews.push({ id: "news_" + Date.now(), ...payload });
+        showToast("নতুন নিউজ যুক্ত হয়েছে");
+      }
+
+      saveState();
+      newsModal.classList.remove("open");
+      render();
+    });
+
+    document.getElementById("deleteNewsBtn").addEventListener("click", () => {
+      if (!editingId) return;
+      if (!confirm("এই নিউজ সোর্সটি সরাতে চান?")) return;
+      const isCustom = state.customNews.some(x => x.id === editingId);
+      if (isCustom) state.customNews = state.customNews.filter(x => x.id !== editingId);
+      else if (!state.hiddenDefaults.includes(editingId)) state.hiddenDefaults.push(editingId);
+      state.favorites = state.favorites.filter(x => x !== editingId);
+      saveState();
+      newsModal.classList.remove("open");
+      render();
+      showToast("সরানো হয়েছে");
+    });
+
+    const countryModal = document.getElementById("countryModal");
+    const countryManageList = document.getElementById("countryManageList");
+
+    function moveCountry(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= state.countries.length) return;
+      const copy = [...state.countries];
+      const [item] = copy.splice(index, 1);
+      copy.splice(target, 0, item);
+      state.countries = copy;
+      saveState();
+      renderCountryManager();
+      render();
+    }
+
+    function renderCountryManager() {
+      countryManageList.innerHTML = "";
+      state.countries.forEach((c, idx) => {
+        const row = document.createElement("div");
+        row.className = "cat-row";
+        const span = document.createElement("span");
+        span.textContent = `${idx + 1}. ${c}`;
+
+        const btns = document.createElement("div");
+        btns.style.display = "flex";
+        btns.style.gap = "4px";
+
+        const up = document.createElement("button");
+        up.textContent = "↑";
+        up.style.padding = "4px 8px";
+        up.disabled = idx === 0;
+        up.addEventListener("click", () => moveCountry(idx, -1));
+
+        const down = document.createElement("button");
+        down.textContent = "↓";
+        down.style.padding = "4px 8px";
+        down.disabled = idx === state.countries.length - 1;
+        down.addEventListener("click", () => moveCountry(idx, 1));
+
+        const del = document.createElement("button");
+        del.className = "danger";
+        del.textContent = "মুছুন";
+        del.style.padding = "4px 8px";
+        del.addEventListener("click", () => {
+          if (state.countries.length <= 1) { alert("অন্তত একটি দেশ/ক্যাটাগরি থাকতে হবে।"); return; }
+          const fallback = state.countries.find((_, i) => i !== idx) || "আন্তর্জাতিক";
+          state.customNews.forEach(n => { if (n.country === c) n.country = fallback; });
+          Object.keys(state.overrides).forEach(k => {
+            if (state.overrides[k].country === c) state.overrides[k].country = fallback;
+          });
+          DEFAULT_NEWS.forEach(n => {
+            if (n.country === c && !state.overrides[n.id]) state.overrides[n.id] = { country: fallback };
+          });
+          state.countries.splice(idx, 1);
+          saveState();
+          renderCountryManager();
+          render();
+        });
+
+        btns.append(up, down, del);
+        row.append(span, btns);
+        countryManageList.appendChild(row);
+      });
+    }
+
+    document.getElementById("openCountryModalBtn").addEventListener("click", () => {
+      renderCountryManager();
+      countryModal.classList.add("open");
+    });
+
+    document.getElementById("closeCountryModalBtn").addEventListener("click", () => {
+      countryModal.classList.remove("open");
+    });
+
+    document.getElementById("addCountryBtn").addEventListener("click", () => {
+      const inp = document.getElementById("newCountryInput");
+      const created = ensureCountry(inp.value);
+      if (created) {
+        renderCountryManager();
+        render();
+        showToast("নতুন দেশ/ক্যাটাগরি যুক্ত হয়েছে");
+      }
+      inp.value = "";
+    });
+
+    const viewerModal = document.getElementById("viewerModal");
+    function openViewer(item) {
+      document.getElementById("viewerTitle").textContent = `${item.name} (${item.language})`;
+      document.getElementById("viewerExtLink").href = item.url;
+      document.getElementById("viewerFrame").src = item.url;
+      viewerModal.classList.add("open");
+    }
+
+    document.getElementById("closeViewerBtn").addEventListener("click", () => {
+      document.getElementById("viewerFrame").src = "about:blank";
+      viewerModal.classList.remove("open");
+    });
+
+    document.getElementById("exportNewsJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = u;
+      a.download = "rahbar-news-backup.json";
+      a.click();
+      URL.revokeObjectURL(u);
+      showToast("JSON ব্যাকআপ সেভ হয়েছে");
+    });
+
+    const importInp = document.getElementById("importNewsFileInput");
+    document.getElementById("importNewsJsonBtn").addEventListener("click", () => importInp.click());
+    importInp.addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const p = JSON.parse(String(r.result || "{}"));
+          state = {
+            clicks: p.clicks || {},
+            favorites: Array.isArray(p.favorites) ? p.favorites : [],
+            countries: Array.isArray(p.countries) && p.countries.length ? p.countries : [...DEFAULT_COUNTRIES],
+            customNews: Array.isArray(p.customNews) ? p.customNews.map(n => ({ ...n, language: normalizeLanguage(n.language) })) : [],
+            overrides: p.overrides && typeof p.overrides === "object" ? p.overrides : {},
+            hiddenDefaults: Array.isArray(p.hiddenDefaults) ? p.hiddenDefaults : []
+          };
+          saveState();
+          render();
+          showToast("ব্যাকআপ রিস্টোর হয়েছে");
+        } catch {
+          alert("সঠিক JSON ফাইল দিন।");
+        }
+      };
+      r.readAsText(f);
+      importInp.value = "";
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    document.getElementById("resetNewsOrderBtn").addEventListener("click", () => {
+      if (confirm("ব্যবহারের ক্লিক ক্রম রিসেট করতে চান?")) {
+        state.clicks = {};
+        saveState();
+        render();
+        showToast("ক্রম রিসেট হয়েছে");
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
