@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>হরকত মুক্তকরণ স্টুডিও — ফরম্যাটিং অক্ষত রেখে তাশকীল অপসারণ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08101d;
+      --surface: #101c31;
+      --card: #162540;
+      --card-2: #1c2f50;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --border: #2a3f63;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans Bengali", "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(8, 16, 29, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-ar {
+      font-family: "Amiri", "Noto Naskh Arabic", serif;
+      font-size: 1.45rem;
+      color: var(--accent-2);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 2px 10px;
+      border-radius: 10px;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .font-size-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 1240px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-tag {
+      font-size: 0.72rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--card-2);
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #041826;
+      border-color: var(--accent);
+    }
+
+    button.success {
+      background: var(--accent-2);
+      color: #042117;
+      border-color: var(--accent-2);
+    }
+
+    button.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .rich-editor {
+      width: 100%;
+      min-height: 220px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #0f172a;
+      font-family: "Amiri", "Noto Naskh Arabic", "Noto Sans Bengali", serif;
+      font-size: 28px;
+      line-height: 2;
+      direction: rtl;
+      text-align: right;
+      overflow-y: auto;
+      outline: none;
+    }
+
+    .rich-editor:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+
+    .bn-box {
+      width: 100%;
+      min-height: 110px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.96rem;
+      line-height: 1.75;
+      resize: vertical;
+      outline: none;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    input[type="text"], input[type="number"], select {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .results-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .result-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .result-ar {
+      font-family: "Amiri", "Noto Naskh Arabic", serif;
+      font-size: 1.5rem;
+      line-height: 1.9;
+      direction: rtl;
+      text-align: right;
+      color: #fef08a;
+    }
+
+    .status-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 99;
+      background: #0b1628;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-wrap">
+      <div class="brand">
+        <div class="brand-ar">تَجْرِيد</div>
+        <div>
+          <h1>হরকত মুক্তকরণ স্টুডিও (বইয়ের ফরম্যাটিং অক্ষত রেখে)</h1>
+          <p>বোল্ড, ইটালিক, ফন্ট ও অনুচ্ছেদ ঠিক রেখে হরকত দূর করুন এবং ফরম্যাটিংসহ কপি ও শেয়ার করুন</p>
+        </div>
+      </div>
+
+      <div class="font-size-control">
+        <span>এডিটর ভিউ সাইজ:</span>
+        <button type="button" id="fontSmallerBtn">A-</button>
+        <span id="fontSizeLabel">28px</span>
+        <button type="button" id="fontLargerBtn">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ১. বইয়ের টেক্সট ও ফরম্যাটিং-অক্ষত হরকত মুক্তকরণ এডিটর -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title">
+          <span>বইয়ের টেক্সট এডিটর (Rich Formatting)</span>
+          <span class="pill-tag" id="charCountTag">০ অক্ষর</span>
+        </div>
+        <div class="toolbar">
+          <button type="button" id="boldBtn" title="Bold"><strong>B</strong></button>
+          <button type="button" id="italicBtn" title="Italic"><em>I</em></button>
+          <button type="button" class="primary" id="stripKeepFormatBtn">হরকত মুক্ত করুন (বোল্ড, ইটালিক ও ফন্ট অক্ষত রেখে)</button>
+          <button type="button" class="success" id="copyRichBtn">ফরম্যাটিংসহ কপি করুন</button>
+          <button type="button" id="copyPlainBtn">শুধু প্লেইন টেক্সট কপি</button>
+          <button type="button" id="shareTextBtn">শেয়ার করুন</button>
+          <button type="button" class="danger" id="clearEditorBtn">মুছুন</button>
+        </div>
+      </div>
+
+      <div id="richEditor" class="rich-editor" contenteditable="true" data-placeholder="এখানে বই, Word, PDF বা ওয়েবসাইট থেকে হরকতযুক্ত আরবী টেক্সট পেস্ট করুন—বোল্ড, ইটালিক, ফন্ট ও গঠন ঠিক রেখে হরকত ছাড়ানো যাবে..."></div>
+
+      <div class="status-note">
+        <strong>কীভাবে কাজ করে:</strong> Word, কিতাব বা ওয়েবপেজ থেকে কপি করে এখানে পেস্ট করলে লেখার <strong>বোল্ড, ইটালিক, ফন্ট পরিবার, ফন্ট সাইজ, রঙ ও অনুচ্ছেদের গঠন</strong> ধরে রেখে শুধুমাত্র হরকত/তানবীন/সুকূন/তাশদীদ মুছে ফেলা হয়। এরপর <strong>ফরম্যাটিংসহ কপি করুন</strong> চাপলে Word বা ডকুমেন্টে পেস্ট করার সময় ফরম্যাট বজায় থাকে।
+      </div>
+    </section>
+
+    <!-- ২. বাংলা অনুবাদ -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title">
+          <span>বাংলা অনুবাদ</span>
+          <span class="pill-tag" id="transStatusTag">প্রস্তুত</span>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="success" id="translateBnBtn">বাংলায় অনুবাদ করুন</button>
+          <button type="button" id="copyBnBtn">অনুবাদ কপি</button>
+          <button type="button" id="copyBothBtn">আরবী + বাংলা কপি</button>
+        </div>
+      </div>
+      <textarea id="bnOutput" class="bn-box" placeholder="এখানে বাংলা অনুবাদ দেখাবে..."></textarea>
+    </section>
+
+    <!-- ৩. ইন্টারনেট থেকে কুরআন ও হাদীস অনুসন্ধান -->
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span>ইন্টারনেট থেকে কুরআন অনুসন্ধান</span>
+            <span class="pill-tag">AlQuran Cloud</span>
+          </div>
+        </div>
+        <div class="search-row">
+          <input type="text" id="quranSearchInput" style="flex:1; min-width:160px;" placeholder="আরবী শব্দ খুঁজুন (যেমন: رحمة)..." />
+          <button type="button" class="primary" id="searchQuranBtn">খুঁজুন</button>
+        </div>
+        <div class="search-row">
+          <input type="number" id="surahNumInput" min="1" max="114" value="1" style="width:82px;" />
+          <input type="number" id="ayahNumInput" min="1" max="286" value="1" style="width:82px;" />
+          <button type="button" id="fetchAyahBtn">সূরা:আয়াত আনুন</button>
+        </div>
+        <div id="quranResults" class="results-box">
+          <div class="status-note">সূরা ও আয়াত নম্বর বা আরবী শব্দ দিয়ে আয়াত এনে এডিটরে যুক্ত করুন।</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span>ইন্টারনেট থেকে হাদীস অনুসন্ধান</span>
+            <span class="pill-tag">Hadith API</span>
+          </div>
+        </div>
+        <div class="search-row">
+          <select id="hadithBookSelect">
+            <option value="sahih-bukhari">সহীহ বুখারী</option>
+            <option value="sahih-muslim">সহীহ মুসলিম</option>
+            <option value="al-tirmidhi">জামে আত-তিরমিযী</option>
+            <option value="sunan-abu-dawood">সুনান আবূ দাউদ</option>
+            <option value="sunan-nasai">সুনান আন-নাসায়ী</option>
+            <option value="ibn-e-majah">সুনান ইবনু মাজাহ</option>
+          </select>
+          <input type="text" id="hadithSearchInput" style="flex:1; min-width:130px;" placeholder="হাদীসের আরবী শব্দ বা নম্বর..." />
+          <button type="button" class="primary" id="searchHadithBtn">খুঁজুন</button>
+        </div>
+        <div class="search-row">
+          <input type="number" id="hadithNumInput" min="1" placeholder="হাদীস নম্বর" style="width:140px;" />
+          <button type="button" id="fetchHadithByNumBtn">নম্বর অনুযায়ী আনুন</button>
+        </div>
+        <div id="hadithResults" class="results-box">
+          <div class="status-note">কিতাব নির্বাচন করে নম্বর বা আরবী শব্দ দিয়ে হাদীস অনুসন্ধান করুন।</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const HARAKAT_REGEX = /[ؐ-ًؚ-ٰٟۖ-ۭ]/g;
+
+    const richEditor = document.getElementById("richEditor");
+    const bnOutput = document.getElementById("bnOutput");
+    const fontSizeLabel = document.getElementById("fontSizeLabel");
+    let currentViewFontSize = 28;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function stripHarakatText(str) {
+      return (str || "").replace(HARAKAT_REGEX, "");
+    }
+
+    // DOM নোড ধরে টেক্সট নোডগুলোর হরকত অপসারণ (বোল্ড, ইটালিক, ফন্ট, রঙ ও ট্যাগ কাঠামো অক্ষত রাখে)
+    function stripHarakatPreserveFormatting(container) {
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        textNodes.push(node);
+      }
+      textNodes.forEach(tn => {
+        const cleaned = stripHarakatText(tn.nodeValue);
+        if (cleaned !== tn.nodeValue) {
+          tn.nodeValue = cleaned;
+        }
+      });
+    }
+
+    function updateCharCount() {
+      const len = (richEditor.innerText || "").trim().length;
+      document.getElementById("charCountTag").textContent = `${len} অক্ষর`;
+    }
+
+    function appendArabicToEditor(text) {
+      const p = document.createElement("p");
+      p.setAttribute("dir", "rtl");
+      p.textContent = text;
+      richEditor.appendChild(p);
+      updateCharCount();
+    }
+
+    // ফরম্যাটিংসহ (HTML + Plain Text) ক্লিপবোর্ডে কপি
+    async function copyRichFromEditor() {
+      const htmlContent = richEditor.innerHTML.trim();
+      const plainContent = (richEditor.innerText || "").trim();
+      if (!plainContent) {
+        showToast("কপি করার মতো কোনো টেক্সট নেই");
+        return;
+      }
+
+      if (navigator.clipboard && window.ClipboardItem) {
+        try {
+          const htmlBlob = new Blob([htmlContent], { type: "text/html" });
+          const textBlob = new Blob([plainContent], { type: "text/plain" });
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              "text/html": htmlBlob,
+              "text/plain": textBlob
+            })
+          ]);
+          showToast("বোল্ড, ইটালিক ও ফন্টসহ কপি হয়েছে");
+          return;
+        } catch {
+          // fallback নিচে
+        }
+      }
+
+      // Fallback selection copy
+      const range = document.createRange();
+      range.selectNodeContents(richEditor);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try {
+        document.execCommand("copy");
+        showToast("কপি হয়েছে");
+      } catch {
+        showToast("কপি করা যায়নি");
+      }
+      sel.removeAllRanges();
+    }
+
+    async function copyPlainText(text, label) {
+      if (!(text || "").trim()) {
+        showToast("কপি করার মতো কোনো লেখা নেই");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`${label} কপি হয়েছে`);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(`${label} কপি হয়েছে`);
+      }
+    }
+
+    async function sharePlainText(text, title) {
+      if (!(text || "").trim()) {
+        showToast("শেয়ার করার মতো কোনো লেখা নেই");
+        return;
+      }
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text });
+          showToast("শেয়ার সম্পন্ন হয়েছে");
+          return;
+        } catch (e) {
+          if (e && e.name === "AbortError") return;
+        }
+      }
+      await copyPlainText(text, "শেয়ারের লেখা");
+    }
+
+    async function translateToBangla() {
+      const text = (richEditor.innerText || "").trim();
+      if (!text) {
+        showToast("আগে আরবী টেক্সট লিখুন বা আনুন");
+        return;
+      }
+      const tag = document.getElementById("transStatusTag");
+      tag.textContent = "অনুবাদ হচ্ছে...";
+      try {
+        const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 1800))}&langpair=ar|bn`);
+        if (!res.ok) throw new Error("fail");
+        const data = await res.json();
+        const out = data && data.responseData && data.responseData.translatedText ? data.responseData.translatedText : "";
+        if (!out) throw new Error("empty");
+        bnOutput.value = out;
+        tag.textContent = "সম্পন্ন";
+        showToast("বাংলা অনুবাদ সম্পন্ন হয়েছে");
+      } catch {
+        tag.textContent = "ব্যর্থ";
+        showToast("অনুবাদ আনা যায়নি; সংযোগ যাচাই করুন");
+      }
+    }
+
+    function renderQuranItems(items) {
+      const box = document.getElementById("quranResults");
+      if (!items || !items.length) {
+        box.innerHTML = '<div class="status-note">কোনো আয়াত পাওয়া যায়নি।</div>';
+        return;
+      }
+      box.innerHTML = "";
+      items.slice(0, 12).forEach(item => {
+        const card = document.createElement("div");
+        card.className = "result-card";
+        const surahLabel = item.surah ? `${item.surah.name || ""} (${item.surah.number || ""}:${item.numberInSurah || ""})` : `আয়াত ${item.numberInSurah || ""}`;
+        const arText = item.text || "";
+
+        card.innerHTML = `
+          <div class="result-meta"><span>সূরা: ${surahLabel}</span><span>#${item.numberInAyah || ""}</span></div>
+          <div class="result-ar">${arText}</div>
+        `;
+
+        const actions = document.createElement("div");
+        actions.className = "search-row";
+
+        const addRaw = document.createElement("button");
+        addRaw.type = "button";
+        addRaw.className = "primary";
+        addRaw.textContent = "হরকতসহ যুক্ত করুন";
+        addRaw.addEventListener("click", () => {
+          appendArabicToEditor(arText);
+          showToast("আয়াত যুক্ত হয়েছে");
+        });
+
+        const addClean = document.createElement("button");
+        addClean.type = "button";
+        addClean.textContent = "হরকত ছাড়া যুক্ত করুন";
+        addClean.addEventListener("click", () => {
+          appendArabicToEditor(stripHarakatText(arText));
+          showToast("হরকত মুক্ত আয়াত যুক্ত হয়েছে");
+        });
+
+        actions.append(addRaw, addClean);
+        card.appendChild(actions);
+        box.appendChild(card);
+      });
+    }
+
+    async function fetchSurahAyah() {
+      const surah = parseInt(document.getElementById("surahNumInput").value, 10);
+      const ayah = parseInt(document.getElementById("ayahNumInput").value, 10);
+      if (!surah || surah < 1 || surah > 114 || !ayah || ayah < 1) {
+        showToast("সঠিক সূরা ও আয়াত নম্বর দিন");
+        return;
+      }
+      const box = document.getElementById("quranResults");
+      box.innerHTML = '<div class="status-note">আয়াত আনা হচ্ছে...</div>';
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/ayah/${surah}:${ayah}/quran-uthmani`);
+        const json = await res.json();
+        if (json.code === 200 && json.data) renderQuranItems([json.data]);
+        else box.innerHTML = '<div class="status-note">আয়াত পাওয়া যায়নি।</div>';
+      } catch {
+        box.innerHTML = '<div class="status-note">ইন্টারনেট থেকে আয়াত আনা যায়নি।</div>';
+      }
+    }
+
+    async function searchQuranKeyword() {
+      const q = (document.getElementById("quranSearchInput").value || "").trim();
+      if (!q) {
+        showToast("আরবী শব্দ লিখুন");
+        return;
+      }
+      const box = document.getElementById("quranResults");
+      box.innerHTML = '<div class="status-note">অনুসন্ধান চলছে...</div>';
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/search/${encodeURIComponent(q)}/all/ar`);
+        const json = await res.json();
+        renderQuranItems(json && json.data && Array.isArray(json.data.matches) ? json.data.matches : []);
+      } catch {
+        box.innerHTML = '<div class="status-note">অনুসন্ধান সম্পন্ন করা যায়নি।</div>';
+      }
+    }
+
+    function renderHadithItems(hadiths, bookSlug) {
+      const box = document.getElementById("hadithResults");
+      if (!hadiths || !hadiths.length) {
+        box.innerHTML = '<div class="status-note">কোনো হাদীস পাওয়া যায়নি।</div>';
+        return;
+      }
+      box.innerHTML = "";
+      hadiths.slice(0, 10).forEach(h => {
+        const card = document.createElement("div");
+        card.className = "result-card";
+        const arText = h.hadithArabic || h.arabic || h.text || "";
+        const hNum = h.hadithNumber || h.id || "";
+        card.innerHTML = `
+          <div class="result-meta"><span>কিতাব: ${bookSlug}</span><span>হাদীস #${hNum}</span></div>
+          <div class="result-ar">${arText || "আরবী টেক্সট পাওয়া যায়নি"}</div>
+        `;
+        if (arText) {
+          const row = document.createElement("div");
+          row.className = "search-row";
+          const b1 = document.createElement("button");
+          b1.type = "button";
+          b1.className = "primary";
+          b1.textContent = "হরকতসহ যুক্ত করুন";
+          b1.addEventListener("click", () => {
+            appendArabicToEditor(arText);
+            showToast("হাদীস যুক্ত হয়েছে");
+          });
+          const b2 = document.createElement("button");
+          b2.type = "button";
+          b2.textContent = "হরকত ছাড়া যুক্ত করুন";
+          b2.addEventListener("click", () => {
+            appendArabicToEditor(stripHarakatText(arText));
+            showToast("হরকত মুক্ত হাদীস যুক্ত হয়েছে");
+          });
+          row.append(b1, b2);
+          card.appendChild(row);
+        }
+        box.appendChild(card);
+      });
+    }
+
+    async function fetchHadithByNumber() {
+      const book = document.getElementById("hadithBookSelect").value;
+      const num = (document.getElementById("hadithNumInput").value || "").trim();
+      if (!num) {
+        showToast("হাদীস নম্বর লিখুন");
+        return;
+      }
+      const box = document.getElementById("hadithResults");
+      box.innerHTML = '<div class="status-note">হাদীস আনা হচ্ছে...</div>';
+      try {
+        const res = await fetch(`https://hadithapi.com/api/hadiths?hadithNumber=${encodeURIComponent(num)}&book=${encodeURIComponent(book)}`);
+        const json = await res.json();
+        renderHadithItems(json && json.hadiths && Array.isArray(json.hadiths.data) ? json.hadiths.data : [], book);
+      } catch {
+        box.innerHTML = '<div class="status-note">ইন্টারনেট থেকে হাদীস আনা যায়নি।</div>';
+      }
+    }
+
+    async function searchHadithQuery() {
+      const book = document.getElementById("hadithBookSelect").value;
+      const q = (document.getElementById("hadithSearchInput").value || "").trim();
+      if (!q) {
+        showToast("হাদীস নম্বর বা আরবী শব্দ লিখুন");
+        return;
+      }
+      if (/^\d+$/.test(q)) {
+        document.getElementById("hadithNumInput").value = q;
+        return fetchHadithByNumber();
+      }
+      const box = document.getElementById("hadithResults");
+      box.innerHTML = '<div class="status-note">অনুসন্ধান চলছে...</div>';
+      try {
+        const res = await fetch(`https://hadithapi.com/api/hadiths?hadithArabic=${encodeURIComponent(q)}&book=${encodeURIComponent(book)}`);
+        const json = await res.json();
+        renderHadithItems(json && json.hadiths && Array.isArray(json.hadiths.data) ? json.hadiths.data : [], book);
+      } catch {
+        box.innerHTML = '<div class="status-note">অনুসন্ধান সম্পন্ন করা যায়নি।</div>';
+      }
+    }
+
+    document.getElementById("boldBtn").addEventListener("click", () => {
+      document.execCommand("bold");
+      richEditor.focus();
+    });
+
+    document.getElementById("italicBtn").addEventListener("click", () => {
+      document.execCommand("italic");
+      richEditor.focus();
+    });
+
+    document.getElementById("stripKeepFormatBtn").addEventListener("click", () => {
+      if (!(richEditor.innerText || "").trim()) {
+        showToast("আগে বইয়ের টেক্সট পেস্ট বা লিখুন");
+        return;
+      }
+      stripHarakatPreserveFormatting(richEditor);
+      updateCharCount();
+      showToast("বোল্ড, ইটালিক ও ফন্ট ঠিক রেখে হরকত দূর করা হয়েছে");
+    });
+
+    document.getElementById("copyRichBtn").addEventListener("click", copyRichFromEditor);
+    document.getElementById("copyPlainBtn").addEventListener("click", () => copyPlainText(richEditor.innerText || "", "প্লেইন টেক্সট"));
+    document.getElementById("shareTextBtn").addEventListener("click", () => sharePlainText(richEditor.innerText || "", "হরকত মুক্ত বইয়ের টেক্সট"));
+
+    document.getElementById("clearEditorBtn").addEventListener("click", () => {
+      richEditor.innerHTML = "";
+      updateCharCount();
+      showToast("এডিটর পরিষ্কার করা হয়েছে");
+    });
+
+    document.getElementById("translateBnBtn").addEventListener("click", translateToBangla);
+    document.getElementById("copyBnBtn").addEventListener("click", () => copyPlainText(bnOutput.value, "বাংলা অনুবাদ"));
+    document.getElementById("copyBothBtn").addEventListener("click", () => {
+      const combined = `${(richEditor.innerText || "").trim()}
+
+${bnOutput.value.trim()}`.trim();
+      copyPlainText(combined, "আরবী ও বাংলা অনুবাদ");
+    });
+
+    document.getElementById("fetchAyahBtn").addEventListener("click", fetchSurahAyah);
+    document.getElementById("searchQuranBtn").addEventListener("click", searchQuranKeyword);
+    document.getElementById("fetchHadithByNumBtn").addEventListener("click", fetchHadithByNumber);
+    document.getElementById("searchHadithBtn").addEventListener("click", searchHadithQuery);
+
+    document.getElementById("fontSmallerBtn").addEventListener("click", () => {
+      currentViewFontSize = Math.max(18, currentViewFontSize - 3);
+      richEditor.style.fontSize = `${currentViewFontSize}px`;
+      fontSizeLabel.textContent = `${currentViewFontSize}px`;
+    });
+
+    document.getElementById("fontLargerBtn").addEventListener("click", () => {
+      currentViewFontSize = Math.min(54, currentViewFontSize + 3);
+      richEditor.style.fontSize = `${currentViewFontSize}px`;
+      fontSizeLabel.textContent = `${currentViewFontSize}px`;
+    });
+
+    richEditor.addEventListener("input", updateCharCount);
+    updateCharCount();
+  </script>
+</body>
+</html>
