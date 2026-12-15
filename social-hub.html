@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অল-ইন-ওয়ান সোশ্যাল মিডিয়া ওয়েব হাব (v4)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --danger: #ef4444;
+      --success: #22c55e;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .search-box {
+      flex: 1 1 230px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #062033;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      filter: brightness(1.07);
+    }
+
+    button.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    button.danger:hover {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: var(--danger);
+    }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .cat-btn {
+      white-space: nowrap;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      color: #062033;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1160px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 20px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
+      gap: 12px;
+    }
+
+    .app-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+
+    .rank-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.72);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .top-actions {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      display: flex;
+      gap: 2px;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: none;
+      padding: 3px 5px;
+      font-size: 0.85rem;
+      line-height: 1;
+      color: #94a3b8;
+      border-radius: 6px;
+    }
+
+    .mini-btn:hover {
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text);
+    }
+
+    .mini-btn.fav-active {
+      color: #facc15;
+    }
+
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .icon-box svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+
+    .icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .app-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .app-cat {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      width: 100%;
+      display: flex;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .open-link, .preview-btn {
+      flex: 1;
+      padding: 6px 6px;
+      font-size: 0.75rem;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      display: inline-block;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .open-link:hover, .preview-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.74);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 490px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal.wide {
+      max-width: 920px;
+      height: 84vh;
+    }
+
+    .modal h2 {
+      font-size: 1.05rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .inline-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .inline-row > input,
+    .inline-row > select {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .field input, .field select, .field textarea {
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      width: 100%;
+    }
+
+    .field textarea {
+      min-height: 76px;
+      font-family: monospace;
+      resize: vertical;
+    }
+
+    .helper-text {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .helper-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .helper-link-btn {
+      font-size: 0.74rem;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .helper-link-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .logo-preview-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .cat-manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .cat-manage-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+    }
+
+    .cat-order-btns {
+      display: flex;
+      gap: 4px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-frame {
+      flex: 1;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .viewer-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .note-box {
+      margin-top: 28px;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="top-row">
+        <h1>অল-ইন-ওয়ান সোশ্যাল মিডিয়া ওয়েব হাব <span class="badge">v4 • ইন-বক্স ক্যাটাগরি ও ফ্রি লোগো</span></h1>
+      </div>
+      <div class="controls-row">
+        <input id="searchInput" class="search-box" type="text" placeholder="অ্যাপ, সাইট বা ক্যাটাগরি খুঁজুন..." />
+        <button id="openAppModalBtn" class="primary">+ নতুন সাইট যুক্ত করুন</button>
+        <button id="openCatModalBtn">ক্যাটাগরি সাজান</button>
+        <button id="exportJsonBtn" title="সব সেটিংস ও সাইট JSON ফাইলে সেভ করুন">ব্যাকআপ (JSON)</button>
+        <button id="importJsonBtn" title="আগে সেভ করা JSON ব্যাকআপ ফিরিয়ে আনুন">রিস্টোর</button>
+        <input id="importFileInput" type="file" accept="application/json,.json" style="display:none;" />
+        <button id="resetOrderBtn" title="ব্যবহারের ক্লিক ক্রম রিসেট করুন">ক্রম রিসেট</button>
+      </div>
+      <div id="categoryBar" class="cats"></div>
+    </div>
+  </header>
+
+  <main>
+    <div id="favSection" style="display:none;">
+      <div class="section-title">
+        <span>পছন্দের ও পিন করা প্ল্যাটফর্ম</span>
+      </div>
+      <div id="favGrid" class="grid"></div>
+    </div>
+
+    <div class="section-title">
+      <span id="listHeading">সকল সোশ্যাল ও ডিজিটাল প্ল্যাটফর্ম</span>
+      <span id="countLabel"></span>
+    </div>
+    <div id="appsGrid" class="grid"></div>
+
+    <div class="note-box">
+      <strong>v4 আপডেট:</strong> নতুন সাইট যুক্ত বা এডিট করার বক্স থেকেই সরাসরি <strong>+ নতুন ক্যাটাগরি</strong> বানানো যাবে। আর লোগো যুক্ত করার স্থানে <strong>মোবাইল থেকে ছবি/লোগো ফাইল আপলোড</strong>, <strong>ওয়েবসাইটের ফ্রি Favicon/লোগো অটো-আনা</strong>, অথবা <strong>ফ্রি SVG/আইকন সোর্স (Simple Icons / SVG Repo / Wikimedia)</strong> থেকে লিংক/SVG এনে ব্যবহারের সুবিধা যুক্ত করা হয়েছে।
+    </div>
+  </main>
+
+  <!-- সাইট যুক্ত / এডিট Modal -->
+  <div id="appModal" class="modal-backdrop">
+    <div class="modal">
+      <h2 id="appModalTitle">নতুন প্ল্যাটফর্ম যুক্ত করুন</h2>
+      <div class="field">
+        <label for="appNameInput">নাম</label>
+        <input id="appNameInput" type="text" placeholder="যেমন: মুসলিম বাংলা" />
+      </div>
+      <div class="field">
+        <label for="appUrlInput">ওয়েব ঠিকানা (URL)</label>
+        <input id="appUrlInput" type="url" placeholder="https://example.com" />
+      </div>
+      <div class="field">
+        <label for="appCatSelect">ক্যাটাগরি (অথবা সাথে সাথে নতুন ক্যাটাগরি বানান)</label>
+        <select id="appCatSelect"></select>
+        <div class="inline-row" style="margin-top:4px;">
+          <input id="quickNewCatInput" type="text" placeholder="নতুন ক্যাটাগরির নাম লিখুন..." />
+          <button type="button" id="quickCreateCatBtn">+ যোগ</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="appLogoSelect">লোগো নির্বাচন করুন</label>
+        <select id="appLogoSelect"></select>
+      </div>
+
+      <!-- মোবাইল / গ্যালারি থেকে লোগো বা ছবি আপলোড -->
+      <div class="field" id="uploadLogoField" style="display:none;">
+        <label for="appLogoFileInput">মোবাইল বা ডিভাইস থেকে লোগো/ছবি বাছাই করুন (PNG, JPG, WebP, SVG)</label>
+        <input id="appLogoFileInput" type="file" accept="image/*,.svg" />
+        <span class="helper-text">মোবাইল থেকে ছবি বা লোগো নিলে সেটি ছোট আকারে সংকুচিত হয়ে (Base64/ডেটা আকারে) সরাসরি এই ফাইল ও ব্রাউজার মেমোরিতে সেভ হবে।</span>
+      </div>
+
+      <!-- ইন্টারনেট থেকে ছবির লিংক বা ফ্রি Favicon Auto-Fetch -->
+      <div class="field" id="customImgField" style="display:none;">
+        <label for="appLogoImgInput">ইন্টারনেট থেকে লোগো/ছবির লিংক (Image URL)</label>
+        <div class="inline-row">
+          <input id="appLogoImgInput" type="url" placeholder="https://example.com/logo.png" />
+          <button type="button" id="autoFetchFaviconBtn" title="উপরের ওয়েব ঠিকানা থেকে ফ্রি লোগো/আইকন আনুন">ফ্রি লোগো আনুন</button>
+        </div>
+        <div class="helper-text">
+          ওপরের <strong>ওয়েব ঠিকানা (URL)</strong> বক্সে লিংক দিয়ে <strong>ফ্রি লোগো আনুন</strong> চাপলে ফ্রি Favicon/আইকন লিংক স্বয়ংক্রিয়ভাবে বসবে; অথবা নিচের ফ্রি সোর্স থেকে পছন্দের লোগোর লিংক/SVG নিতে পারেন:
+        </div>
+        <div class="helper-links">
+          <a class="helper-link-btn" href="https://svgrepo.com" target="_blank" rel="noopener noreferrer">SVG Repo (ফ্রি SVG/PNG)</a>
+          <a class="helper-link-btn" href="https://simpleicons.org" target="_blank" rel="noopener noreferrer">Simple Icons (ফ্রি ব্র্যান্ড SVG)</a>
+          <a class="helper-link-btn" href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+        </div>
+      </div>
+
+      <!-- নিজস্ব SVG কোড -->
+      <div class="field" id="customSvgField" style="display:none;">
+        <label for="appLogoSvgInput">নিজস্ব SVG কোড (&lt;svg&gt;...&lt;/svg&gt;)</label>
+        <textarea id="appLogoSvgInput" placeholder='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>'></textarea>
+        <div class="helper-links">
+          <a class="helper-link-btn" href="https://simpleicons.org" target="_blank" rel="noopener noreferrer">Simple Icons থেকে SVG কপি করুন</a>
+          <a class="helper-link-btn" href="https://svgrepo.com" target="_blank" rel="noopener noreferrer">SVG Repo থেকে SVG নিন</a>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="appColorInput">লোগো ব্যাকগ্রাউন্ড রঙ ও লাইভ প্রিভিউ</label>
+        <div class="logo-preview-strip">
+          <div id="modalLogoPreview" class="icon-box" style="margin-top:0; background:#0284c7;"></div>
+          <input id="appColorInput" type="color" value="#0284c7" style="width:54px; height:38px; padding:2px;" />
+          <span class="helper-text" style="flex:1;">বর্তমান লোগো ও রঙের প্রিভিউ</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="deleteAppBtn" class="danger" style="display:none; margin-right:auto;">ডিলিট</button>
+        <button id="cancelAppModalBtn">বাতিল</button>
+        <button id="saveAppBtn" class="primary">সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ক্যাটাগরি সাজানোর Modal -->
+  <div id="catModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>ক্যাটাগরি যোগ, ক্রম ও পরিচালনা</h2>
+      <div class="field">
+        <label for="newCatInput">নতুন ক্যাটাগরির নাম</label>
+        <div class="inline-row">
+          <input id="newCatInput" type="text" placeholder="যেমন: দ্বীনি অ্যাপ, পড়াশোনা বা সংবাদ" />
+          <button id="addCatBtn" class="primary">যোগ করুন</button>
+        </div>
+      </div>
+      <div class="cat-manage-list" id="catManageList"></div>
+      <div class="modal-actions">
+        <button id="closeCatModalBtn">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ইন-পেজ প্রিভিউ Modal -->
+  <div id="viewerModal" class="modal-backdrop">
+    <div class="modal wide">
+      <div class="viewer-head">
+        <h2 id="viewerTitle">প্রিভিউ</h2>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <a id="viewerExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="open-link" style="padding:7px 11px;">নতুন ট্যাবে খুলুন</a>
+          <button id="closeViewerBtn">বন্ধ করুন</button>
+        </div>
+      </div>
+      <div class="viewer-hint">দ্রষ্টব্য: Facebook, Instagram বা WhatsApp-এর মতো সাইট নিরাপত্তার কারণে ভেতরের ফ্রেমে না খুললে <strong>নতুন ট্যাবে খুলুন</strong> চাপুন।</div>
+      <iframe id="viewerFrame" class="viewer-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const SVG_ICONS = {
+      facebook: '<svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.4H7.5v3.2h2.7V22h3.3z"/></svg>',
+      youtube: '<svg viewBox="0 0 24 24"><path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5A3 3 0 0 0 2.4 7.2 31.3 31.3 0 0 0 2 12a31.3 31.3 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 22 12a31.3 31.3 0 0 0-.4-4.8zM10 15.2V8.8l6 3.2-6 3.2z"/></svg>',
+      whatsapp: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.2 4.4 4.5-1.2A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.2-3.4-.7-2.9-1.2-4.8-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.1 1 2.2.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.4-.5.5-.2.2-.4.4-.2.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.1.6.1.8-.1.2-.2.9-1 1.1-1.4.2-.4.4-.3.7-.2.3.1 1.9.9 2.2 1.1.3.2.5.3.6.4.1.2.1.9-.1 1.5z"/></svg>',
+      instagram: '<svg viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2zm0 2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2zm5.1-3.1a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg>',
+      tiktok: '<svg viewBox="0 0 24 24"><path d="M16.6 3c.5 1.8 1.6 3.1 3.4 3.6v2.8c-1.3 0-2.5-.4-3.4-1.1v6.2a6.2 6.2 0 1 1-6.2-6.2c.3 0 .7 0 1 .1v3a3.2 3.2 0 1 0 2.2 3V3h3z"/></svg>',
+      telegram: '<svg viewBox="0 0 24 24"><path d="M20.6 4.2 3.3 10.9c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 10.3-6.5c.5-.3.9-.1.6.2l-8.4 7.6-.3 4.5c.5 0 .7-.2 1-.5l2.1-2 4.4 3.2c.8.4 1.4.2 1.6-.7L22.8 5.6c.3-1.1-.4-1.6-2.2-1.4z"/></svg>',
+      x: '<svg viewBox="0 0 24 24"><path d="M18.2 3h3l-6.6 7.5L22.3 21h-6l-4.7-6.1L6.2 21h-3l7-8L2.7 3h6.1l4.2 5.6L18.2 3zm-1.1 16.2h1.7L7.9 4.7H6.1l11 14.5z"/></svg>',
+      linkedin: '<svg viewBox="0 0 24 24"><path d="M6.9 8.5H3.8V19h3.1V8.5zM5.3 3.8a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM20.2 13c0-2.8-1.5-4.7-4-4.7-1.8 0-2.7 1-3.2 1.7V8.5H10V19h3v-5.5c0-1.4.3-2.8 2-2.8s1.7 1.6 1.7 2.9V19h3v-6z"/></svg>',
+      pinterest: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.7 19.3c0-.8 0-1.8.2-2.7l1.3-5.4s-.3-.7-.3-1.7c0-1.6.9-2.8 2.1-2.8 1 0 1.5.7 1.5 1.6 0 1-.6 2.5-1 3.8-.3 1.2.6 2.1 1.7 2.1 2.1 0 3.7-2.2 3.7-5.4 0-2.8-2-4.8-4.9-4.8-3.3 0-5.3 2.5-5.3 5.1 0 1 .4 2.1.9 2.7.1.1.1.2.1.4l-.3 1.4c-.1.2-.2.3-.4.2-1.6-.7-2.6-3-2.6-4.9 0-4 2.9-7.6 8.3-7.6 4.4 0 7.8 3.1 7.8 7.3 0 4.3-2.7 7.8-6.5 7.8-1.3 0-2.5-.7-2.9-1.5l-.8 3c-.3 1.1-1.1 2.5-1.6 3.3A10 10 0 1 0 12 2z"/></svg>',
+      reddit: '<svg viewBox="0 0 24 24"><path d="M22 12a2.2 2.2 0 0 0-3.8-1.5 9.8 9.8 0 0 0-5.1-1.6l.9-4.1 2.8.6a1.6 1.6 0 1 0 .3-1.4l-3.4-.7-.1.4-1 4.6a9.8 9.8 0 0 0-5.2 1.6A2.2 2.2 0 0 0 2 12c0 .9.5 1.7 1.3 2.1v.4c0 3.3 3.9 6 8.7 6s8.7-2.7 8.7-6v-.4c.8-.4 1.3-1.2 1.3-2.1zM8.5 13.5a1.3 1.3 0 1 1 1.3-1.3 1.3 1.3 0 0 1-1.3 1.3zm6.9 3.6c-1 .9-2.4 1.1-3.4 1.1s-2.4-.2-3.4-1.1a.6.6 0 1 1 .8-.8c.7.6 1.7.8 2.6.8s1.9-.2 2.6-.8a.6.6 0 1 1 .8.8zm-.1-2.3a1.3 1.3 0 1 1 1.3-1.3 1.3 1.3 0 0 1-1.3 1.3z"/></svg>',
+      snapchat: '<svg viewBox="0 0 24 24"><path d="M12 3c2.8 0 4.6 1.9 4.6 4.8 0 .8-.2 1.6-.4 2.2.3.1.6.2.9.2.5 0 1-.2 1.3-.3.3-.1.6 0 .8.2.2.2.2.6 0 .9-.4.6-1.3 1.1-2.2 1.4.2.9.8 1.9 1.9 2.5.4.2.6.6.4 1-.2.4-.7.6-1.5.7-.4.1-.7.4-.9.8-.2.4-.5.6-1 .6-.7 0-1.4-.3-2.4-.3s-1.7.3-2.4.3c-.5 0-.8-.2-1-.6-.2-.4-.5-.7-.9-.8-.8-.1-1.3-.3-1.5-.7-.2-.4 0-.8.4-1 1.1-.6 1.7-1.6 1.9-2.5-.9-.3-1.8-.8-2.2-1.4-.2-.3-.2-.7 0-.9.2-.2.5-.3.8-.2.3.1.8.3 1.3.3.3 0 .6-.1.9-.2-.2-.6-.4-1.4-.4-2.2C7.4 4.9 9.2 3 12 3z"/></svg>',
+      threads: '<svg viewBox="0 0 24 24"><path d="M16.4 11.4c-.1-.1-.2-.2-.3-.2-.2-2.6-1.6-4.2-4-4.2-1.5 0-2.8.6-3.6 1.7l1.5 1c.6-.7 1.3-1 2.1-1 1.2 0 1.9.7 2.1 2-.7-.1-1.5-.2-2.3-.1-2.4.2-3.9 1.5-3.7 3.5.1 1.8 1.6 2.9 3.6 2.8 1.5-.1 2.6-.7 3.2-1.7.3.5.7.9 1.2 1.2l1.2-1.2c-.4-.2-.7-.6-.9-1.1.3-.8.5-1.8.5-2.9zm-4.1 4.2c-1 0-1.7-.5-1.8-1.3-.1-.8.6-1.4 1.9-1.5.7-.1 1.3 0 1.8.1-.1 1.7-1 2.7-1.9 2.7z"/></svg>',
+      discord: '<svg viewBox="0 0 24 24"><path d="M19.3 6.2A16.5 16.5 0 0 0 15.2 5l-.2.4a15 15 0 0 1 3.7 1.4 12.6 12.6 0 0 0-13.4 0A15 15 0 0 1 9 5.4L8.8 5a16.5 16.5 0 0 0-4.1 1.2C2.2 10 1.5 13.5 1.8 17a16.7 16.7 0 0 0 5 2.5l.6-1a10.6 10.6 0 0 1-1.7-.8l.4-.3a11.8 11.8 0 0 0 10.6 0l.4.3a10.6 10.6 0 0 1-1.7.8l.6 1a16.7 16.7 0 0 0 5-2.5c.4-4-.7-7.5-2.5-10.8zM9.4 14.8c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8zm5.2 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8z"/></svg>',
+      messenger: '<svg viewBox="0 0 24 24"><path d="M12 2C6.4 2 2 6.1 2 11.3c0 3 1.5 5.6 3.8 7.3V22l3.5-1.9c.9.3 1.8.4 2.7.4 5.6 0 10-4.1 10-9.2S17.6 2 12 2zm1 12.4-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg>',
+      twitch: '<svg viewBox="0 0 24 24"><path d="M4.3 3 3 6.3v11.9h4.5V21l2.8-2.8h2.2L19.7 13V3H4.3zm13.4 9.1-2.5 2.5h-2.5l-2.2 2.2v-2.2H7.7V4.9h10v7.2zM14.8 8h1.8v4.2h-1.8V8zm-4.6 0H12v4.2h-1.8V8z"/></svg>',
+      tumblr: '<svg viewBox="0 0 24 24"><path d="M14.5 18.5c-1.4 0-2-.7-2-2.1v-5.1h4.1V8.6h-4.1V4.5h-2.4c-.1 2.4-1.3 4.3-3.6 5.1v1.7h1.9v5.4c0 2.5 1.8 4.1 4.7 4.1 1.4 0 2.6-.3 3.4-.8l-.8-2.3c-.5.3-1.1.4-1.2.4z"/></svg>',
+      medium: '<svg viewBox="0 0 24 24"><path d="M7.2 7.5a.5.5 0 0 0-.2-.4L5.3 5v-.3h5.4l4.2 9.1L18.6 4.7h5.1V5l-1.5 1.4c-.1.1-.2.3-.2.5v10.2c0 .2.1.4.2.5l1.5 1.4v.3h-7.5v-.3l1.5-1.5c.2-.2.2-.2.2-.5V9.5L12.7 19.7h-.6L7.4 9.5v6.8c0 .4.1.9.4 1.2l2 2.4v.3H4.1v-.3l2-2.4c.3-.3.4-.8.4-1.2V7.5z"/></svg>',
+      blogger: '<svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-2.5 7.5v1.2c.8.1 1.3.7 1.3 1.5v2.3c0 1.4-1.1 2.5-2.5 2.5H9.2c-1.8 0-3.2-1.4-3.2-3.2V8.8C6 7 7.4 5.6 9.2 5.6h3.4c1.6 0 2.9 1.2 3.1 2.8.5.1.8.5.8 1.1v1zM9.2 9.8h2.6c.5 0 .9-.4.9-.9s-.4-.9-.9-.9H9.2c-.5 0-.9.4-.9.9s.4.9.9.9zm0 4.8h4.8c.5 0 .9-.4.9-.9s-.4-.9-.9-.9H9.2c-.5 0-.9.4-.9.9s.4.9.9.9z"/></svg>',
+      quora: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-3.5 17.3c1.2.5 2.5.7 3.8.7 1.9 0 3.7-.6 5.2-1.7l-1.3-1.9c-.9.6-2 1-3.1 1.1-.4-.5-.9-.9-1.5-1.2 2.4-.9 4.1-3.2 4.1-5.9A6 6 0 0 0 12 3zm0 9.6c-1.5 0-2.7-1.4-2.7-3.1S10.5 6.4 12 6.4s2.7 1.4 2.7 3.1-1.2 3.1-2.7 3.1z"/></svg>',
+      github: '<svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 8.8 21.5c.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.2-3.5-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.3-.3-4.7-1.1-4.7-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.7 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>',
+      globe: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm6.9 6h-2.9a12.7 12.7 0 0 0-1.3-3.5A8 8 0 0 1 18.9 8zM12 4.1A10.7 10.7 0 0 1 13.9 8h-3.8A10.7 10.7 0 0 1 12 4.1zM4.3 14a8 8 0 0 1 0-4h3.3a14.4 14.4 0 0 0 0 4H4.3zm.8 2h2.9a12.7 12.7 0 0 0 1.3 3.5A8 8 0 0 1 5.1 16zm2.9-8H5.1a8 8 0 0 1 4.2-3.5A12.7 12.7 0 0 0 8 8zm4 11.9A10.7 10.7 0 0 1 10.1 16h3.8a10.7 10.7 0 0 1-1.9 3.9zm4.2-5.9h-3.3a14.4 14.4 0 0 0 0-4h3.3a8 8 0 0 1 0 4zm-1.5 5.5A12.7 12.7 0 0 0 16 16h2.9a8 8 0 0 1-4.2 3.5z"/></svg>',
+      book: '<svg viewBox="0 0 24 24"><path d="M6 3h11a3 3 0 0 1 3 3v14a1 1 0 0 1-1.5.9L16 19.4l-2.5 1.5a1 1 0 0 1-1 0L10 19.4l-2.5 1.5A1 1 0 0 1 6 20V3zm2 2v13.2l1.5-.9a1 1 0 0 1 1 0l1.5.9V5H8zm6 0v13.2l1.5-.9a1 1 0 0 1 1 0l1 .6V6a1 1 0 0 0-1-1h-2z"/></svg>',
+      news: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm2 0v13h10V5H6zm2 2h6v4H8V7zm0 6h6v2H8v-2z"/></svg>'
+    };
+
+    const LOGO_LABELS = {
+      upload_image: "মোবাইল / ডিভাইস থেকে ছবি বা লোগো আপলোড",
+      custom_image: "ইন্টারনেট থেকে ছবির লিংক বা ফ্রি Favicon আনুন",
+      custom_svg: "নিজস্ব SVG কোড",
+      globe: "ওয়েব গ্লোব লোগো",
+      book: "বই / পাঠাগার লোগো",
+      news: "সংবাদ / ব্লগ লোগো",
+      facebook: "Facebook লোগো",
+      youtube: "YouTube লোগো",
+      whatsapp: "WhatsApp লোগো",
+      instagram: "Instagram লোগো",
+      tiktok: "TikTok লোগো",
+      telegram: "Telegram লোগো",
+      x: "X লোগো",
+      linkedin: "LinkedIn লোগো",
+      pinterest: "Pinterest লোগো",
+      reddit: "Reddit লোগো",
+      snapchat: "Snapchat লোগো",
+      threads: "Threads লোগো",
+      discord: "Discord লোগো",
+      messenger: "Messenger লোগো",
+      twitch: "Twitch লোগো",
+      tumblr: "Tumblr লোগো",
+      medium: "Medium লোগো",
+      blogger: "Blogger লোগো",
+      quora: "Quora লোগো",
+      github: "GitHub লোগো"
+    };
+
+    const DEFAULT_CATEGORIES = [
+      "সোশ্যাল নেটওয়ার্ক",
+      "ভিডিও ও স্ট্রিমিং",
+      "মেসেজিং",
+      "প্রফেশনাল ও ব্লগ"
+    ];
+
+    const DEFAULT_APPS = [
+      { id: "facebook", name: "Facebook", url: "https://m.facebook.com", category: "সোশ্যাল নেটওয়ার্ক", logo: "facebook", color: "#1877f2", baseRank: 1 },
+      { id: "youtube", name: "YouTube", url: "https://m.youtube.com", category: "ভিডিও ও স্ট্রিমিং", logo: "youtube", color: "#dc2626", baseRank: 2 },
+      { id: "whatsapp", name: "WhatsApp Web", url: "https://web.whatsapp.com", category: "মেসেজিং", logo: "whatsapp", color: "#16a34a", baseRank: 3 },
+      { id: "instagram", name: "Instagram", url: "https://www.instagram.com", category: "সোশ্যাল নেটওয়ার্ক", logo: "instagram", color: "#db2777", baseRank: 4 },
+      { id: "tiktok", name: "TikTok", url: "https://www.tiktok.com", category: "ভিডিও ও স্ট্রিমিং", logo: "tiktok", color: "#111827", baseRank: 5 },
+      { id: "telegram", name: "Telegram Web", url: "https://web.telegram.org", category: "মেসেজিং", logo: "telegram", color: "#0284c7", baseRank: 6 },
+      { id: "x", name: "X (Twitter)", url: "https://mobile.x.com", category: "সোশ্যাল নেটওয়ার্ক", logo: "x", color: "#0f172a", baseRank: 7 },
+      { id: "linkedin", name: "LinkedIn", url: "https://www.linkedin.com", category: "প্রফেশনাল ও ব্লগ", logo: "linkedin", color: "#0a66c2", baseRank: 8 },
+      { id: "pinterest", name: "Pinterest", url: "https://www.pinterest.com", category: "সোশ্যাল নেটওয়ার্ক", logo: "pinterest", color: "#e11d48", baseRank: 9 },
+      { id: "reddit", name: "Reddit", url: "https://www.reddit.com", category: "সোশ্যাল নেটওয়ার্ক", logo: "reddit", color: "#ea580c", baseRank: 10 },
+      { id: "snapchat", name: "Snapchat", url: "https://web.snapchat.com", category: "সোশ্যাল নেটওয়ার্ক", logo: "snapchat", color: "#ca8a04", baseRank: 11 },
+      { id: "threads", name: "Threads", url: "https://www.threads.net", category: "সোশ্যাল নেটওয়ার্ক", logo: "threads", color: "#18181b", baseRank: 12 },
+      { id: "discord", name: "Discord", url: "https://discord.com/app", category: "মেসেজিং", logo: "discord", color: "#4f46e5", baseRank: 13 },
+      { id: "messenger", name: "Messenger", url: "https://www.messenger.com", category: "মেসেজিং", logo: "messenger", color: "#2563eb", baseRank: 14 },
+      { id: "twitch", name: "Twitch", url: "https://m.twitch.tv", category: "ভিডিও ও স্ট্রিমিং", logo: "twitch", color: "#7c3aed", baseRank: 15 },
+      { id: "tumblr", name: "Tumblr", url: "https://www.tumblr.com", category: "প্রফেশনাল ও ব্লগ", logo: "tumblr", color: "#334155", baseRank: 16 },
+      { id: "medium", name: "Medium", url: "https://medium.com", category: "প্রফেশনাল ও ব্লগ", logo: "medium", color: "#020617", baseRank: 17 },
+      { id: "blogger", name: "Blogger", url: "https://www.blogger.com", category: "প্রফেশনাল ও ব্লগ", logo: "blogger", color: "#ea580c", baseRank: 18 },
+      { id: "quora", name: "Quora", url: "https://www.quora.com", category: "প্রফেশনাল ও ব্লগ", logo: "quora", color: "#b91c1c", baseRank: 19 },
+      { id: "github", name: "GitHub", url: "https://github.com", category: "প্রফেশনাল ও ব্লগ", logo: "github", color: "#1e293b", baseRank: 20 }
+    ];
+
+    const STORAGE_KEY = "bd_social_hub_v4_state";
+
+    let state = loadState();
+    let activeCategory = "সব";
+    let searchQuery = "";
+    let editingAppId = null;
+    let uploadedLogoDataUrl = "";
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return {
+            clicks: {},
+            favorites: ["facebook", "youtube"],
+            categories: [...DEFAULT_CATEGORIES],
+            customApps: [],
+            overrides: {},
+            hiddenDefaults: []
+          };
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          clicks: parsed.clicks || {},
+          favorites: Array.isArray(parsed.favorites) ? parsed.favorites : ["facebook", "youtube"],
+          categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : [...DEFAULT_CATEGORIES],
+          customApps: Array.isArray(parsed.customApps) ? parsed.customApps : [],
+          overrides: parsed.overrides && typeof parsed.overrides === "object" ? parsed.overrides : {},
+          hiddenDefaults: Array.isArray(parsed.hiddenDefaults) ? parsed.hiddenDefaults : []
+        };
+      } catch {
+        return {
+          clicks: {},
+          favorites: ["facebook", "youtube"],
+          categories: [...DEFAULT_CATEGORIES],
+          customApps: [],
+          overrides: {},
+          hiddenDefaults: []
+        };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function ensureCategoryExists(catName) {
+      const clean = (catName || "").trim();
+      if (!clean) return null;
+      if (!state.categories.includes(clean)) {
+        state.categories.push(clean);
+        saveState();
+      }
+      return clean;
+    }
+
+    function getAllApps() {
+      const visibleDefaults = DEFAULT_APPS
+        .filter(app => !state.hiddenDefaults.includes(app.id))
+        .map(app => ({
+          ...app,
+          ...(state.overrides[app.id] || {}),
+          isCustom: false
+        }));
+
+      const customs = state.customApps.map((app, idx) => ({
+        ...app,
+        baseRank: 100 + idx,
+        isCustom: true
+      }));
+
+      return [...visibleDefaults, ...customs].sort((a, b) => {
+        const cA = state.clicks[a.id] || 0;
+        const cB = state.clicks[b.id] || 0;
+        if (cB !== cA) return cB - cA;
+        return (a.baseRank || 999) - (b.baseRank || 999);
+      });
+    }
+
+    function getOrderedCategories(apps) {
+      const extraCats = apps.map(a => a.category).filter(c => c && !state.categories.includes(c));
+      return [...new Set([...state.categories, ...extraCats])];
+    }
+
+    function renderCategories(apps) {
+      const bar = document.getElementById("categoryBar");
+      const cats = ["সব", ...getOrderedCategories(apps)];
+      if (!cats.includes(activeCategory)) activeCategory = "সব";
+      bar.innerHTML = "";
+
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = `cat-btn ${activeCategory === cat ? "active" : ""}`;
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          render();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderLogoContent(iconBox, app) {
+      iconBox.innerHTML = "";
+
+      if (app.logo === "upload_image" && app.uploadedImage) {
+        const img = document.createElement("img");
+        img.src = app.uploadedImage;
+        img.alt = app.name;
+        img.onerror = () => {
+          iconBox.innerHTML = SVG_ICONS.globe;
+        };
+        iconBox.appendChild(img);
+        return;
+      }
+
+      if (app.logo === "custom_image" && app.customImage) {
+        const img = document.createElement("img");
+        img.src = app.customImage;
+        img.alt = app.name;
+        img.onerror = () => {
+          iconBox.innerHTML = SVG_ICONS.globe;
+        };
+        iconBox.appendChild(img);
+        return;
+      }
+
+      if (app.logo === "custom_svg" && app.customSvg && app.customSvg.trim().toLowerCase().startsWith("<svg")) {
+        iconBox.innerHTML = app.customSvg;
+        return;
+      }
+
+      iconBox.innerHTML = SVG_ICONS[app.logo] || SVG_ICONS.globe;
+    }
+
+    function recordClick(appId) {
+      state.clicks[appId] = (state.clicks[appId] || 0) + 1;
+      saveState();
+      setTimeout(render, 120);
+    }
+
+    function createAppCard(app, index) {
+      const card = document.createElement("div");
+      card.className = "app-card";
+
+      const rank = document.createElement("span");
+      rank.className = "rank-tag";
+      rank.textContent = `#${index + 1}`;
+
+      const topActions = document.createElement("div");
+      topActions.className = "top-actions";
+
+      const editBtn = document.createElement("button");
+      editBtn.className = "mini-btn";
+      editBtn.title = "নাম, লিংক, লোগো বা ক্যাটাগরি সাজান";
+      editBtn.textContent = "✎";
+      editBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openEditModal(app);
+      });
+
+      const favBtn = document.createElement("button");
+      const isFav = state.favorites.includes(app.id);
+      favBtn.className = `mini-btn ${isFav ? "fav-active" : ""}`;
+      favBtn.title = "পছন্দে যুক্ত/বাদ দিন";
+      favBtn.textContent = isFav ? "★" : "☆";
+      favBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (state.favorites.includes(app.id)) {
+          state.favorites = state.favorites.filter(id => id !== app.id);
+        } else {
+          state.favorites.push(app.id);
+        }
+        saveState();
+        render();
+      });
+
+      topActions.append(editBtn, favBtn);
+
+      const iconBox = document.createElement("div");
+      iconBox.className = "icon-box";
+      iconBox.style.background = app.color || "#0284c7";
+      renderLogoContent(iconBox, app);
+
+      const name = document.createElement("div");
+      name.className = "app-name";
+      name.textContent = app.name;
+
+      const cat = document.createElement("div");
+      cat.className = "app-cat";
+      const clickCount = state.clicks[app.id] || 0;
+      cat.textContent = clickCount > 0 ? `${app.category} • ${clickCount} বার` : app.category;
+
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+
+      const link = document.createElement("a");
+      link.className = "open-link";
+      link.href = app.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "খুলুন";
+      link.addEventListener("click", (e) => {
+        e.stopPropagation();
+        recordClick(app.id);
+      });
+
+      const previewBtn = document.createElement("button");
+      previewBtn.type = "button";
+      previewBtn.className = "preview-btn";
+      previewBtn.textContent = "ভেতরে";
+      previewBtn.title = "পপআপ ফ্রেমে খোলার চেষ্টা করুন";
+      previewBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        recordClick(app.id);
+        openViewerModal(app);
+      });
+
+      actions.append(link, previewBtn);
+      card.addEventListener("click", () => {
+        recordClick(app.id);
+        window.open(app.url, "_blank", "noopener,noreferrer");
+      });
+
+      card.append(rank, topActions, iconBox, name, cat, actions);
+      return card;
+    }
+
+    function render() {
+      const apps = getAllApps();
+      renderCategories(apps);
+
+      const favSection = document.getElementById("favSection");
+      const favGrid = document.getElementById("favGrid");
+      const favApps = apps.filter(a => state.favorites.includes(a.id));
+
+      if (favApps.length > 0 && activeCategory === "সব" && !searchQuery.trim()) {
+        favSection.style.display = "block";
+        favGrid.innerHTML = "";
+        favApps.forEach((app, idx) => favGrid.appendChild(createAppCard(app, idx)));
+      } else {
+        favSection.style.display = "none";
+      }
+
+      const filtered = apps.filter(app => {
+        const matchCat = activeCategory === "সব" || app.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || app.name.toLowerCase().includes(q) || app.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById("appsGrid");
+      grid.innerHTML = "";
+      filtered.forEach((app, idx) => grid.appendChild(createAppCard(app, idx)));
+      document.getElementById("countLabel").textContent = `মোট: ${filtered.length}টি`;
+    }
+
+    function updateModalLogoPreview() {
+      const previewBox = document.getElementById("modalLogoPreview");
+      const logoType = document.getElementById("appLogoSelect").value;
+      const color = document.getElementById("appColorInput").value;
+      previewBox.style.background = color || "#0284c7";
+      renderLogoContent(previewBox, {
+        name: document.getElementById("appNameInput").value || "Logo",
+        logo: logoType,
+        uploadedImage: uploadedLogoDataUrl,
+        customImage: document.getElementById("appLogoImgInput").value.trim(),
+        customSvg: document.getElementById("appLogoSvgInput").value.trim()
+      });
+    }
+
+    function toggleCustomLogoFields(logoType) {
+      document.getElementById("uploadLogoField").style.display = logoType === "upload_image" ? "flex" : "none";
+      document.getElementById("customImgField").style.display = logoType === "custom_image" ? "flex" : "none";
+      document.getElementById("customSvgField").style.display = logoType === "custom_svg" ? "flex" : "none";
+      updateModalLogoPreview();
+    }
+
+    function populateModalSelects(selectedCat, selectedLogo) {
+      const catSelect = document.getElementById("appCatSelect");
+      const logoSelect = document.getElementById("appLogoSelect");
+      const allCats = getOrderedCategories(getAllApps());
+
+      catSelect.innerHTML = "";
+      allCats.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        if (c === selectedCat) opt.selected = true;
+        catSelect.appendChild(opt);
+      });
+
+      logoSelect.innerHTML = "";
+      Object.keys(LOGO_LABELS).forEach(key => {
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = LOGO_LABELS[key];
+        if (key === selectedLogo) opt.selected = true;
+        logoSelect.appendChild(opt);
+      });
+
+      toggleCustomLogoFields(selectedLogo);
+    }
+
+    function compressImageFile(file, callback) {
+      if (file.type === "image/svg+xml" || file.name.toLowerCase().endsWith(".svg")) {
+        const reader = new FileReader();
+        reader.onload = () => callback(String(reader.result || ""));
+        reader.readAsDataURL(file);
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxSize = 128;
+          let w = img.width;
+          let h = img.height;
+          if (w > h) {
+            if (w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
+          } else {
+            if (h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL("image/png", 0.85));
+        };
+        img.onerror = () => callback(String(reader.result || ""));
+        img.src = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById("appLogoFileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, (dataUrl) => {
+        uploadedLogoDataUrl = dataUrl;
+        updateModalLogoPreview();
+        showToast("লোগো/ছবি যুক্ত হয়েছে");
+      });
+    });
+
+    document.getElementById("autoFetchFaviconBtn").addEventListener("click", () => {
+      let rawUrl = document.getElementById("appUrlInput").value.trim();
+      if (!rawUrl) {
+        alert("আগে ওয়েব ঠিকানা (URL) লিখুন।");
+        return;
+      }
+      if (!/^https?:\/\//i.test(rawUrl)) {
+        rawUrl = "https://" + rawUrl;
+      }
+      try {
+        const host = new URL(rawUrl).hostname;
+        const iconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`;
+        document.getElementById("appLogoImgInput").value = iconUrl;
+        updateModalLogoPreview();
+        showToast("ফ্রি লোগো লিংক বসানো হয়েছে");
+      } catch {
+        alert("সঠিক ওয়েব ঠিকানা দিন।");
+      }
+    });
+
+    document.getElementById("quickCreateCatBtn").addEventListener("click", () => {
+      const input = document.getElementById("quickNewCatInput");
+      const created = ensureCategoryExists(input.value);
+      if (!created) {
+        alert("নতুন ক্যাটাগরির নাম লিখুন।");
+        return;
+      }
+      const catSelect = document.getElementById("appCatSelect");
+      if (![...catSelect.options].some(o => o.value === created)) {
+        const opt = document.createElement("option");
+        opt.value = created;
+        opt.textContent = created;
+        catSelect.appendChild(opt);
+      }
+      catSelect.value = created;
+      input.value = "";
+      render();
+      showToast(`"${created}" ক্যাটাগরি তৈরি হয়েছে`);
+    });
+
+    document.getElementById("appLogoSelect").addEventListener("change", (e) => {
+      toggleCustomLogoFields(e.target.value);
+    });
+    document.getElementById("appColorInput").addEventListener("input", updateModalLogoPreview);
+    document.getElementById("appLogoImgInput").addEventListener("input", updateModalLogoPreview);
+    document.getElementById("appLogoSvgInput").addEventListener("input", updateModalLogoPreview);
+
+    const appModal = document.getElementById("appModal");
+
+    document.getElementById("openAppModalBtn").addEventListener("click", () => {
+      editingAppId = null;
+      uploadedLogoDataUrl = "";
+      document.getElementById("appModalTitle").textContent = "নতুন প্ল্যাটফর্ম যুক্ত করুন";
+      document.getElementById("appNameInput").value = "";
+      document.getElementById("appUrlInput").value = "";
+      document.getElementById("quickNewCatInput").value = "";
+      document.getElementById("appLogoFileInput").value = "";
+      document.getElementById("appLogoImgInput").value = "";
+      document.getElementById("appLogoSvgInput").value = "";
+      document.getElementById("appColorInput").value = "#0284c7";
+      document.getElementById("deleteAppBtn").style.display = "none";
+      populateModalSelects(state.categories[0] || "সোশ্যাল নেটওয়ার্ক", "upload_image");
+      appModal.classList.add("open");
+    });
+
+    function openEditModal(app) {
+      editingAppId = app.id;
+      uploadedLogoDataUrl = app.uploadedImage || "";
+      document.getElementById("appModalTitle").textContent = `"${app.name}" সাজান`;
+      document.getElementById("appNameInput").value = app.name;
+      document.getElementById("appUrlInput").value = app.url;
+      document.getElementById("quickNewCatInput").value = "";
+      document.getElementById("appLogoFileInput").value = "";
+      document.getElementById("appLogoImgInput").value = app.customImage || "";
+      document.getElementById("appLogoSvgInput").value = app.customSvg || "";
+      document.getElementById("appColorInput").value = app.color || "#0284c7";
+      document.getElementById("deleteAppBtn").style.display = "inline-block";
+      populateModalSelects(app.category, app.logo || "globe");
+      appModal.classList.add("open");
+    }
+
+    document.getElementById("cancelAppModalBtn").addEventListener("click", () => {
+      appModal.classList.remove("open");
+    });
+
+    document.getElementById("saveAppBtn").addEventListener("click", () => {
+      const name = document.getElementById("appNameInput").value.trim();
+      let url = document.getElementById("appUrlInput").value.trim();
+      const quickCat = document.getElementById("quickNewCatInput").value.trim();
+      let category = document.getElementById("appCatSelect").value;
+      const logo = document.getElementById("appLogoSelect").value;
+      const customImage = document.getElementById("appLogoImgInput").value.trim();
+      const customSvg = document.getElementById("appLogoSvgInput").value.trim();
+      const color = document.getElementById("appColorInput").value;
+
+      if (quickCat) {
+        category = ensureCategoryExists(quickCat) || category;
+      } else {
+        ensureCategoryExists(category);
+      }
+
+      if (!name || !url) {
+        alert("নাম এবং সঠিক ওয়েব ঠিকানা দিন।");
+        return;
+      }
+      if (!/^https?:\/\//i.test(url)) {
+        url = "https://" + url;
+      }
+
+      const payload = {
+        name,
+        url,
+        category,
+        logo,
+        uploadedImage: uploadedLogoDataUrl,
+        customImage,
+        customSvg,
+        color
+      };
+
+      if (editingAppId) {
+        const customIdx = state.customApps.findIndex(a => a.id === editingAppId);
+        if (customIdx !== -1) {
+          state.customApps[customIdx] = { ...state.customApps[customIdx], ...payload };
+        } else {
+          state.overrides[editingAppId] = payload;
+        }
+        showToast("পরিবর্তন সেভ হয়েছে");
+      } else {
+        state.customApps.push({
+          id: "custom_" + Date.now(),
+          ...payload
+        });
+        showToast("নতুন সাইট যুক্ত হয়েছে");
+      }
+
+      saveState();
+      appModal.classList.remove("open");
+      render();
+    });
+
+    document.getElementById("deleteAppBtn").addEventListener("click", () => {
+      if (!editingAppId) return;
+      if (!confirm("এই প্ল্যাটফর্মটি তালিকা থেকে সরাতে চান?")) return;
+
+      const isCustom = state.customApps.some(a => a.id === editingAppId);
+      if (isCustom) {
+        state.customApps = state.customApps.filter(a => a.id !== editingAppId);
+      } else if (!state.hiddenDefaults.includes(editingAppId)) {
+        state.hiddenDefaults.push(editingAppId);
+      }
+      state.favorites = state.favorites.filter(id => id !== editingAppId);
+
+      saveState();
+      appModal.classList.remove("open");
+      render();
+      showToast("তালিকা থেকে সরানো হয়েছে");
+    });
+
+    // ক্যাটাগরি সাজানো
+    const catModal = document.getElementById("catModal");
+    const catManageList = document.getElementById("catManageList");
+
+    function moveCategory(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= state.categories.length) return;
+      const copy = [...state.categories];
+      const [item] = copy.splice(index, 1);
+      copy.splice(target, 0, item);
+      state.categories = copy;
+      saveState();
+      renderCatManager();
+      render();
+    }
+
+    function renderCatManager() {
+      catManageList.innerHTML = "";
+      state.categories.forEach((cat, idx) => {
+        const row = document.createElement("div");
+        row.className = "cat-manage-item";
+
+        const label = document.createElement("span");
+        label.textContent = `${idx + 1}. ${cat}`;
+
+        const btns = document.createElement("div");
+        btns.className = "cat-order-btns";
+
+        const upBtn = document.createElement("button");
+        upBtn.textContent = "↑";
+        upBtn.title = "ওপরে নিন";
+        upBtn.style.padding = "4px 8px";
+        upBtn.disabled = idx === 0;
+        upBtn.addEventListener("click", () => moveCategory(idx, -1));
+
+        const downBtn = document.createElement("button");
+        downBtn.textContent = "↓";
+        downBtn.title = "নিচে নিন";
+        downBtn.style.padding = "4px 8px";
+        downBtn.disabled = idx === state.categories.length - 1;
+        downBtn.addEventListener("click", () => moveCategory(idx, 1));
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "danger";
+        delBtn.style.padding = "4px 9px";
+        delBtn.textContent = "মুছুন";
+        delBtn.addEventListener("click", () => {
+          if (state.categories.length <= 1) {
+            alert("অন্তত একটি ক্যাটাগরি থাকতে হবে।");
+            return;
+          }
+          const fallback = state.categories.find((_, i) => i !== idx) || "অন্যান্য";
+          state.customApps.forEach(a => { if (a.category === cat) a.category = fallback; });
+          Object.keys(state.overrides).forEach(k => {
+            if (state.overrides[k].category === cat) state.overrides[k].category = fallback;
+          });
+          DEFAULT_APPS.forEach(a => {
+            if (a.category === cat && !state.overrides[a.id]) {
+              state.overrides[a.id] = { category: fallback };
+            }
+          });
+          state.categories.splice(idx, 1);
+          saveState();
+          renderCatManager();
+          render();
+        });
+
+        btns.append(upBtn, downBtn, delBtn);
+        row.append(label, btns);
+        catManageList.appendChild(row);
+      });
+    }
+
+    document.getElementById("openCatModalBtn").addEventListener("click", () => {
+      renderCatManager();
+      catModal.classList.add("open");
+    });
+
+    document.getElementById("closeCatModalBtn").addEventListener("click", () => {
+      catModal.classList.remove("open");
+    });
+
+    document.getElementById("addCatBtn").addEventListener("click", () => {
+      const input = document.getElementById("newCatInput");
+      const created = ensureCategoryExists(input.value);
+      if (created) {
+        renderCatManager();
+        render();
+        showToast("নতুন ক্যাটাগরি যুক্ত হয়েছে");
+      }
+      input.value = "";
+    });
+
+    // ইন-পেজ ভিউয়ার
+    const viewerModal = document.getElementById("viewerModal");
+    function openViewerModal(app) {
+      document.getElementById("viewerTitle").textContent = `${app.name} — প্রিভিউ`;
+      document.getElementById("viewerExternalLink").href = app.url;
+      document.getElementById("viewerFrame").src = app.url;
+      viewerModal.classList.add("open");
+    }
+
+    document.getElementById("closeViewerBtn").addEventListener("click", () => {
+      document.getElementById("viewerFrame").src = "about:blank";
+      viewerModal.classList.remove("open");
+    });
+
+    // ব্যাকআপ ও রিস্টোর (JSON)
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "social-hub-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON ব্যাকআপ ডাউনলোড হয়েছে");
+    });
+
+    const importFileInput = document.getElementById("importFileInput");
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
+      importFileInput.click();
+    });
+
+    importFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          state = {
+            clicks: parsed.clicks || {},
+            favorites: Array.isArray(parsed.favorites) ? parsed.favorites : ["facebook", "youtube"],
+            categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : [...DEFAULT_CATEGORIES],
+            customApps: Array.isArray(parsed.customApps) ? parsed.customApps : [],
+            overrides: parsed.overrides && typeof parsed.overrides === "object" ? parsed.overrides : {},
+            hiddenDefaults: Array.isArray(parsed.hiddenDefaults) ? parsed.hiddenDefaults : []
+          };
+          saveState();
+          render();
+          showToast("ব্যাকআপ সফলভাবে রিস্টোর হয়েছে");
+        } catch {
+          alert("সঠিক JSON ব্যাকআপ ফাইল নির্বাচন করুন।");
+        }
+      };
+      reader.readAsText(file);
+      importFileInput.value = "";
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    document.getElementById("resetOrderBtn").addEventListener("click", () => {
+      if (confirm("ক্লিক/ব্যবহারের ক্রম রিসেট করতে চান?")) {
+        state.clicks = {};
+        saveState();
+        render();
+        showToast("ব্যবহারের ক্রম রিসেট হয়েছে");
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
